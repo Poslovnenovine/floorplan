@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOMEN 100 EXPO · Floor Plan Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E0D0B;
+  --ink-soft: #2A2925;
+  --paper: #F6F2EA;
+  --paper-warm: #EDE6D6;
+  --rule: #1A1814;
+  --rule-light: rgba(26,24,20,0.12);
+  --accent: #C8412B;
+  --accent-soft: #E89A50;
+  --gold: #B8924A;
+  --teal: #2B6F6B;
+  --rose: #A24162;
+  --plum: #5B2E5A;
+  --grid: rgba(26,24,20,0.06);
+  --grid-bold: rgba(26,24,20,0.15);
+  --bina: #1A1814;
+  --seat: #6B665C;
+  --select: #C8412B;
+  --shadow-soft: 0 1px 2px rgba(14,13,11,0.04), 0 4px 14px rgba(14,13,11,0.06);
+  --shadow-strong: 0 8px 30px rgba(14,13,11,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Manrope', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select { font-family: inherit; color: inherit; }
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+
+/* ─── HEADER ────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  z-index: 10;
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.brand-mark {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+}
+
+.brand-mark em {
+  font-style: italic;
+  color: var(--accent-soft);
+  font-weight: 400;
+}
+
+.brand-tag {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(246,242,234,0.55);
+  font-weight: 500;
+  border-left: 1px solid rgba(246,242,234,0.2);
+  padding-left: 14px;
+}
+
+.head-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.head-actions .status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(246,242,234,0.5);
+  margin-right: 12px;
+  letter-spacing: 0.05em;
+}
+
+.head-actions .status.saving { color: var(--accent-soft); }
+.head-actions .status.saved { color: #8FB377; }
+
+.btn {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+
+.btn-ghost {
+  color: rgba(246,242,234,0.75);
+  border-color: rgba(246,242,234,0.18);
+}
+.btn-ghost:hover { background: rgba(246,242,234,0.08); color: var(--paper); }
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--paper);
+}
+.btn-accent:hover { background: #B33820; }
+
+.btn-light {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule-light);
+}
+.btn-light:hover { background: var(--paper-warm); }
+
+/* ─── WORKSPACE LAYOUT ───────────────────────────────────── */
+.workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  height: 100%;
+  overflow: hidden;
+}
+
+aside {
+  background: var(--paper-warm);
+  border-color: var(--rule);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-left { border-right: 1px solid var(--rule); }
+.sidebar-right { border-left: 1px solid var(--rule); }
+
+.sidebar-section {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.sidebar-title {
+  font-family: 'Fraunces', serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-title .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── TOOLS ────────────────────────────────────────────── */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-light);
+  background: var(--paper);
+  transition: all 0.15s;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.tool svg { width: 18px; height: 18px; stroke-width: 1.5; }
+
+.tool:hover { border-color: var(--ink); }
+.tool.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.tool-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.tool-pill {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--rule-light);
+  border-radius: 14px;
+  background: var(--paper);
+  transition: all 0.15s;
+}
+
+.tool-pill:hover { border-color: var(--ink); }
+.tool-pill.action { background: var(--ink); color: var(--paper); }
+.tool-pill.action:hover { background: var(--accent); border-color: var(--accent); }
+
+.size-palette {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.size-chip {
+  padding: 8px 6px;
+  background: var(--paper);
+  border: 1px solid var(--rule-light);
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-align: center;
+  cursor: grab;
+  transition: all 0.15s;
+}
+
+.size-chip:hover { border-color: var(--accent); background: #fff; }
+.size-chip:active { cursor: grabbing; }
+.size-chip strong { display: block; font-weight: 600; }
+.size-chip span { display: block; font-size: 9px; color: var(--ink-soft); opacity: 0.6; margin-top: 2px; }
+
+/* ─── CANVAS ────────────────────────────────────────────── */
+.canvas-area {
+  position: relative;
+  overflow: hidden;
+  background: 
+    radial-gradient(circle at 30% 40%, rgba(184,146,74,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(200,65,43,0.03) 0%, transparent 50%),
+    var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-frame {
+  position: absolute;
+  inset: 0;
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+#canvas.tool-pan { cursor: grab; }
+#canvas.tool-pan.grabbing { cursor: grabbing; }
+#canvas.tool-draw { cursor: crosshair; }
+#canvas.tool-aisle { cursor: crosshair; }
+
+.canvas-overlay {
+  position: absolute;
+  pointer-events: none;
+}
+
+.canvas-overlay.tl {
+  top: 18px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.canvas-overlay.br {
+  bottom: 18px;
+  right: 18px;
+  pointer-events: auto;
+}
+
+.canvas-overlay.tr {
+  top: 18px;
+  right: 18px;
+}
+
+.legend {
+  background: rgba(246,242,234,0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--rule-light);
+  padding: 14px 16px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.legend-title {
+  font-family: 'Fraunces', serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.zoom-ctrl {
+  display: flex;
+  background: var(--paper);
+  border: 1px solid var(--rule-light);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.zoom-ctrl button {
+  padding: 8px 12px;
+  border-right: 1px solid var(--rule-light);
+  transition: background 0.15s;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.zoom-ctrl button:last-child { border-right: none; }
+.zoom-ctrl button:hover { background: var(--paper-warm); }
+.zoom-ctrl .zoom-val {
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--ink);
+  color: var(--paper);
+  pointer-events: none;
+  min-width: 60px;
+  text-align: center;
+}
+
+.measure-bar {
+  background: rgba(14,13,11,0.92);
+  color: var(--paper);
+  padding: 7px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+}
+
+.measure-bar .lbl { opacity: 0.5; margin-right: 8px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; }
+.measure-bar span + .lbl { margin-left: 14px; }
+
+/* ─── COMPANY LIST ───────────────────────────────────────── */
+.search-bar {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 8px 10px 8px 30px;
+  background: var(--paper);
+  border: 1px solid var(--rule-light);
+  border-radius: 3px;
+  font-size: 12px;
+  outline: none;
+  transition: border 0.15s;
+}
+
+.search-bar input:focus { border-color: var(--ink); }
+
+.search-bar svg {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  opacity: 0.4;
+}
+
+.company-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.company-list::-webkit-scrollbar { width: 6px; }
+.company-list::-webkit-scrollbar-track { background: transparent; }
+.company-list::-webkit-scrollbar-thumb { background: var(--rule-light); border-radius: 3px; }
+
+.company-item {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--rule-light);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.company-item:hover { background: var(--paper); }
+.company-item.placed { opacity: 0.55; }
+.company-item.selected {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.company-item.selected .ci-meta { color: rgba(246,242,234,0.6); }
+
+.ci-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ci-name {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.ci-size {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ci-meta {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.6;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.ci-tag {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 1px;
+  margin-right: 6px;
+  font-weight: 600;
+  font-style: italic;
+  background: var(--gold);
+  color: var(--paper);
+}
+
+.ci-tag.large { background: var(--rose); }
+.ci-tag.premium { background: var(--gold); }
+.ci-tag.sponzor-bina { background: var(--accent); }
+.ci-tag.ministarstvo { background: var(--teal); }
+.ci-tag.tbc { background: var(--ink-soft); opacity: 0.6; }
+.ci-tag.godišnja { background: var(--plum); }
+.ci-tag.kafić { background: var(--accent-soft); color: var(--ink); }
+
+/* ─── PROPERTIES PANEL ─────────────────────────────────── */
+.props {
+  padding: 16px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid var(--rule);
+  display: none;
+}
+
+.props.visible { display: block; }
+
+.props-name {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.props-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.props-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.props-field label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  font-weight: 600;
+}
+
+.props-field input {
+  background: rgba(246,242,234,0.08);
+  border: 1px solid rgba(246,242,234,0.15);
+  color: var(--paper);
+  padding: 6px 8px;
+  border-radius: 2px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  outline: none;
+}
+
+.props-field input:focus { border-color: var(--accent-soft); }
+.props-field.full { grid-column: span 2; }
+
+.props-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.props-actions button {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid rgba(246,242,234,0.2);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--paper);
+  transition: all 0.15s;
+}
+
+.props-actions button:hover { background: rgba(246,242,234,0.1); }
+.props-actions button.danger { color: #FF8B7A; border-color: rgba(255,139,122,0.3); }
+.props-actions button.danger:hover { background: rgba(255,139,122,0.15); border-color: #FF8B7A; }
+
+/* ─── STATS ─────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule-light);
+  border: 1px solid var(--rule-light);
+}
+
+.stat {
+  background: var(--paper);
+  padding: 10px 12px;
+}
+
+.stat-val {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variation-settings: 'opsz' 144;
+}
+
+.stat-val em { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 12px; opacity: 0.5; margin-left: 2px; font-weight: 500; }
+
+.stat-lbl {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.6;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* ─── TOAST ─────────────────────────────────────────────── */
+.toast-box {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-strong);
+  animation: toastIn 0.3s ease-out;
+  border-left: 3px solid var(--accent-soft);
+}
+
+.toast.success { border-left-color: #8FB377; }
+.toast.error { border-left-color: #FF7A65; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── DIALOG ─────────────────────────────────────────────── */
+.dialog-back {
+  position: fixed;
+  inset: 0;
+  background: rgba(14,13,11,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.dialog {
+  background: var(--paper);
+  width: 90%;
+  max-width: 460px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+}
+
+.dialog-head {
+  padding: 18px 24px 12px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.dialog-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.dialog-body {
+  padding: 18px 24px;
+}
+
+.dialog-body p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.dialog-body input,
+.dialog-body select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--rule-light);
+  background: #fff;
+  font-size: 13px;
+  border-radius: 2px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.dialog-body input:focus { border-color: var(--ink); }
+
+.dialog-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dialog-foot {
+  padding: 12px 24px 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ─── HELP ─────────────────────────────────────────────── */
+.helper-text {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  margin-top: 8px;
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+}
+
+.kbd {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--paper);
+  padding: 1px 5px;
+  border-radius: 2px;
+  border: 1px solid var(--rule-light);
+  font-weight: 500;
+  margin: 0 1px;
+}
+
+/* Mobile responsive */
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: 240px 1fr 280px; }
+}
+
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .sidebar-left, .sidebar-right { display: none; }
+  .sidebar-left.mobile-open, .sidebar-right.mobile-open { display: flex; position: absolute; inset: 0; z-index: 20; }
+}
+</style>
+<!-- Firebase SDK (Realtime Database) -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+</head>
+<body>
+<div id="app">
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="brand-mark">WOMEN <em>100</em> EXPO</div>
+    <div class="brand-tag">Floor Plan · Shop &amp; Show · Centar Skenderija · 30–31. maj 2026.</div>
+  </div>
+  <div class="head-actions">
+    <span id="status" class="status">●  povezano</span>
+    <button class="btn btn-ghost" id="btn-rotate-sel" style="display:none" title="Rotiraj odabrani stand 90° (R)">↻ Rotiraj 90°</button>
+    <button class="btn btn-ghost" id="btn-reset">Reset</button>
+    <button class="btn btn-ghost" id="btn-export-json">JSON</button>
+    <button class="btn btn-ghost" id="btn-export-png">PNG</button>
+    <button class="btn btn-accent" id="btn-arrange">Auto-raspored</button>
+  </div>
+</header>
+
+<!-- WORKSPACE -->
+<div class="workspace">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Alati</div>
+      <div class="tool-grid">
+        <button class="tool active" data-tool="select" title="Selektuj / pomjeri (V)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3l14 7-6 2-2 6z"/></svg>
+          Select
+        </button>
+        <button class="tool" data-tool="draw" title="Crtaj novi stand (D)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" stroke-dasharray="3 2"/><circle cx="4" cy="4" r="1.5" fill="currentColor"/><circle cx="20" cy="20" r="1.5" fill="currentColor"/></svg>
+          Crtaj
+        </button>
+        <button class="tool" data-tool="aisle" title="Crtaj hodnu liniju / rutu posjetioca (L)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h18" stroke-dasharray="3 2"/><path d="M16 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Linija
+        </button>
+        <button class="tool" data-tool="pan" title="Pomjeri pogled (space)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11V5a2 2 0 014 0v6m0 0V3a2 2 0 014 0v8m0 0V7a2 2 0 014 0v10a6 6 0 01-6 6h-3a6 6 0 01-5.196-3l-2.5-4.33A2 2 0 015 13c1.4-.7 3.1 0 3.5 1.5L9 16"/></svg>
+          Pan
+        </button>
+        <button class="tool" data-tool="delete" title="Obriši (Del)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/></svg>
+          Obriši
+        </button>
+      </div>
+      <div class="helper-text">
+        <span class="kbd">V</span> select · <span class="kbd">D</span> stand · <span class="kbd">L</span> hodna · <span class="kbd">Space</span> pan · <span class="kbd">Del</span> briši · <span class="kbd">R</span>/2×klik rotiraj
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Brze veličine</div>
+      <div class="size-palette">
+        <div class="size-chip" data-w="2" data-h="2"><strong>2×2</strong><span>4 m²</span></div>
+        <div class="size-chip" data-w="3" data-h="2"><strong>3×2</strong><span>6 m²</span></div>
+        <div class="size-chip" data-w="3" data-h="3"><strong>3×3</strong><span>9 m²</span></div>
+        <div class="size-chip" data-w="4" data-h="3"><strong>4×3</strong><span>12 m²</span></div>
+        <div class="size-chip" data-w="4" data-h="4"><strong>4×4</strong><span>16 m²</span></div>
+        <div class="size-chip" data-w="6" data-h="3"><strong>6×3</strong><span>18 m²</span></div>
+        <div class="size-chip" data-w="5" data-h="4"><strong>5×4</strong><span>20 m²</span></div>
+        <div class="size-chip" data-w="6" data-h="5"><strong>6×5</strong><span>30 m²</span></div>
+        <div class="size-chip" data-w="6" data-h="6"><strong>6×6</strong><span>36 m²</span></div>
+      </div>
+      <div class="helper-text">Klikni veličinu pa klikni u prostoru da postaviš novi stand.</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Sala / Bina</div>
+      <div class="tool-row">
+        <button class="tool-pill" id="btn-toggle-grid">Grid uklj/isklj</button>
+        <button class="tool-pill" id="btn-toggle-labels">Imena uklj/isklj</button>
+        <button class="tool-pill" id="btn-toggle-numbers">Brojevi uklj/isklj</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="flex:1; overflow-y:auto;">
+      <div class="sidebar-title">Statistika</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val" id="s-total">0</div>
+          <div class="stat-lbl">Standova</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="s-placed">0</div>
+          <div class="stat-lbl">Postavljeno</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="s-area"><em>0</em> m²</div>
+          <div class="stat-lbl">Površina</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="s-util"><em>0</em>%</div>
+          <div class="stat-lbl">Iskorišteno</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CANVAS -->
+  <main class="canvas-area">
+    <div class="canvas-frame">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+    <div class="canvas-overlay tl">
+      <div class="legend">
+        <div class="legend-title">Legenda · m²</div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#4a8edb"></span><span>2×2 — 4</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#2B6F6B"></span><span>6 — 9</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#C8412B"></span><span>12 — 18</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#A24162"></span><span>20+</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#B8924A"></span><span>Premium / Sponzor</span></div>
+      </div>
+    </div>
+
+    <div class="canvas-overlay tr">
+      <div class="measure-bar"><span class="lbl">Sala</span><span id="hall-dim">30×35 m</span><span class="lbl">Oznaka</span><span id="hover-info">—</span></div>
+    </div>
+
+    <div class="canvas-overlay br">
+      <div class="zoom-ctrl">
+        <button id="btn-zoom-out" title="Zoom out (-)">−</button>
+        <div class="zoom-val" id="zoom-val">100%</div>
+        <button id="btn-zoom-in" title="Zoom in (+)">+</button>
+        <button id="btn-zoom-fit" title="Fit (0)">Fit</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Kompanije <span class="count" id="company-count">0</span></div>
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="search" placeholder="Traži kompaniju..." type="text">
+      </div>
+      <div class="tool-row" style="margin-top:0;">
+        <button class="tool-pill action" id="btn-add-company">+ Nova kompanija</button>
+      </div>
+    </div>
+
+    <div class="company-list" id="company-list"></div>
+
+    <div class="props" id="props-panel">
+      <div class="props-name" id="props-name">—</div>
+      <div class="props-grid">
+        <div class="props-field">
+          <label>X (m)</label>
+          <input type="number" id="prop-x" step="0.5">
+        </div>
+        <div class="props-field">
+          <label>Y (m)</label>
+          <input type="number" id="prop-y" step="0.5">
+        </div>
+        <div class="props-field">
+          <label>Širina (m)</label>
+          <input type="number" id="prop-w" step="0.5" min="1">
+        </div>
+        <div class="props-field">
+          <label>Dubina (m)</label>
+          <input type="number" id="prop-h" step="0.5" min="1">
+        </div>
+        <div class="props-field full">
+          <label>Rotacija</label>
+          <input type="number" id="prop-rot" step="15">
+        </div>
+      </div>
+      <div class="props-actions">
+        <button id="prop-rotate90">Rotiraj 90°</button>
+        <button id="prop-unplace">Skloni</button>
+        <button class="danger" id="prop-delete">Obriši</button>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<div class="toast-box" id="toast-box"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   WOMEN 100 EXPO FLOOR PLAN DESIGNER
+   ════════════════════════════════════════════════════════════ */
+
+// ─── INITIAL DATA ─────────────────────────────────────────
+const INITIAL_STANDS = [
+  { n: "OSIJEK FASHION", w: 2, h: 2, tag: "" },
+  { n: "TAYA etno odjeća", w: 2, h: 3, tag: "" },
+  { n: "Madam Me Beauty Salon", w: 3, h: 3, tag: "" },
+  { n: "Ana-HUP", w: 4, h: 3, tag: "" },
+  { n: "IL design / Ivana Lukačev", w: 2, h: 2, tag: "" },
+  { n: "Kozmetika Afrodita", w: 4, h: 3, tag: "" },
+  { n: "Krojačka radnja Iman", w: 2, h: 2, tag: "" },
+  { n: "Fondacija 787", w: 8, h: 4, tag: "Large" },
+  { n: "Shira d.o.o.", w: 2, h: 2, tag: "" },
+  { n: "Babine / Lallabee", w: 2, h: 2, tag: "" },
+  { n: "Turistička zajednica KS", w: 6, h: 5, tag: "Large" },
+  { n: "SORA Skin & Soul Lab", w: 2, h: 2, tag: "TBC" },
+  { n: "Aska Media Consulting", w: 2, h: 2, tag: "" },
+  { n: "POINT Wellness & Spa", w: 3, h: 2, tag: "" },
+  { n: "BH Telecom", w: 4, h: 3, tag: "Premium" },
+  { n: "Adriatic Osiguranje", w: 4, h: 3, tag: "Premium" },
+  { n: "Poliklinika Agram", w: 4, h: 3, tag: "" },
+  { n: "Philip Morris / IQOS", w: 4, h: 3, tag: "Premium" },
+  { n: "OD AM Apothecary", w: 2, h: 2, tag: "" },
+  { n: "Atelier YUGA", w: 2, h: 2, tag: "" },
+  { n: "Fondacija Mozaik", w: 6, h: 6, tag: "Large" },
+  { n: "Aerodrom Sarajevo", w: 6, h: 3, tag: "Premium" },
+  { n: "Beauty by Amelie", w: 2, h: 2, tag: "" },
+  { n: "Meta Design — nakit", w: 3, h: 3, tag: "Ministarstvo" },
+  { n: "Do The Change / HER Power", w: 3, h: 3, tag: "Ministarstvo" },
+  { n: "Total FIN", w: 2, h: 2, tag: "Ministarstvo" },
+  { n: "Moj Obrt", w: 2, h: 3, tag: "Ministarstvo" },
+  { n: "PLATO arhitektura", w: 3, h: 3, tag: "Ministarstvo" },
+  { n: "Digital Blooms", w: 2, h: 3, tag: "Ministarstvo" },
+  { n: "710 Creative", w: 2, h: 3, tag: "Ministarstvo" },
+  { n: "BHVN d.o.o.", w: 2, h: 3, tag: "Ministarstvo" },
+  { n: "Elle Natural by Belma", w: 2, h: 2, tag: "" },
+  { n: "StaRt HN", w: 3, h: 2, tag: "" },
+  { n: "Helen Doron English", w: 3, h: 3, tag: "" },
+  { n: "MasterTalk Beograd", w: 2, h: 2, tag: "1 dan" },
+  { n: "Gulšah & Đulbeg torbe", w: 3, h: 3, tag: "" },
+  { n: "FAVEDA kozmetika", w: 2, h: 2, tag: "" },
+  { n: "Casa di Campara", w: 4, h: 3, tag: "Sponzor-Bina" },
+  { n: "Radio M studio", w: 3, h: 2, tag: "" },
+  { n: "Eminent Consalting", w: 2, h: 2, tag: "" },
+  { n: "Estiah", w: 3, h: 3, tag: "" },
+  { n: "Lonsa / SAAI", w: 2, h: 2, tag: "" },
+  { n: "Jameson", w: 2, h: 2, tag: "Sponzor-Bina" },
+  { n: "UN WOMEN · Goražde", w: 6, h: 5, tag: "Large" },
+  { n: "PUPPET by Belma", w: 2, h: 2, tag: "" },
+  { n: "Pepetuska Dolls", w: 4, h: 3, tag: "" },
+  { n: "Cannoli Lab", w: 2, h: 2, tag: "TBC" },
+  { n: "Muchness", w: 2, h: 2, tag: "TBC" },
+  { n: "Make Me", w: 2, h: 2, tag: "TBC" },
+  { n: "SOS Kinderdorf", w: 2, h: 2, tag: "" },
+  { n: "BIO Corner Prijedor", w: 4, h: 3, tag: "" },
+  { n: "Above parfemi", w: 3, h: 2, tag: "" },
+  { n: "Mango (M. Fashion)", w: 4, h: 3, tag: "Premium" },
+  { n: "Humperia / HI by Ilda", w: 2, h: 2, tag: "TBC" },
+  { n: "Mozgaonica BiH", w: 2, h: 2, tag: "" },
+  { n: "WomanCom", w: 6, h: 6, tag: "Large" },
+  { n: "Coca Cola", w: 3, h: 3, tag: "Premium" },
+  { n: "Laura skincare", w: 2, h: 2, tag: "" },
+  { n: "MAX Auto", w: 4, h: 4, tag: "Premium" },
+  { n: "Concept Store Bloom", w: 3, h: 3, tag: "" },
+  { n: "M-Bike", w: 3, h: 2, tag: "Godišnja" },
+  { n: "Time Code", w: 3, h: 3, tag: "" },
+  { n: "X rental + Sweet&Co", w: 5, h: 4, tag: "Kafić" },
+  { n: "TIM-MED Biljna Apoteka", w: 2, h: 2, tag: "" },
+  { n: "Cambridge Facultas", w: 2, h: 2, tag: "" },
+  { n: "Body — držim liniju", w: 3, h: 2, tag: "Godišnja" },
+  { n: "KAMER COMMERCE", w: 3, h: 2, tag: "Godišnja" },
+  { n: "Novak Sudar Fitness", w: 3, h: 2, tag: "" },
+  { n: "Festina Lente", w: 2, h: 2, tag: "" },
+];
+
+// ─── STATE ─────────────────────────────────────────────────
+const HALL = { w: 34, h: 44 };                  // sala u metrima (1496 m²)
+const BINA = { x: 12, y: 1, w: 10, h: 10 };     // bina 10×10m, centrirana
+const STAIRS_DEPTH = 0.6;                       // stepenice ispred bine
+const AUDIENCE_R_MAX = 6.5;                     // max radijus polukruga stolica
+const SCALE = 18;                                // px po metru baseline
+
+let state = {
+  stands: [],         // postavljeni standovi { id, name, w, h, x, y, rot, tag, color }
+  pending: [],        // čeka da bude postavljen { id, name, w, h, tag }
+  aisles: [],         // hodne linije (zone hodanja) { id, x, y, w, h }
+  hall: { w: HALL.w, h: HALL.h },
+  bina: { ...BINA },
+  audience: null,     // { cx, cy, rot, rMax } — neovisno o BINA, inicijalizira se prvi put
+  view: { zoom: 1, panX: 0, panY: 0 },
+  flags: { grid: true, labels: true, numbers: true, centerLine: true, ruler: true },
+  ui: { selected: null, selectedAisle: null, selectedArea: null, tool: 'select', pendingSize: null, dirty: false }
+};
+
+// State-based audience (independent of BINA — odvojeno da se može rotirati)
+// Inicijalizira se iz BINA pozicije ako nije već u state-u
+function ensureAudience() {
+  if (!state.audience) {
+    state.audience = {
+      cx: state.bina.x + state.bina.w / 2,
+      cy: state.bina.y + state.bina.h + STAIRS_DEPTH,
+      rot: 0,
+      rMax: AUDIENCE_R_MAX
+    };
+  }
+}
+
+// Pametan snap: lijepi se za zid u zoni 0.4m, inače 0.5m grid
+function snapPos(value, maxValue) {
+  if (value < 0.4) return 0;
+  if (value > maxValue - 0.4) return maxValue;
+  return Math.round(value * 2) / 2;
+}
+
+let nextId = 1;
+const NS = 'http://www.w3.org/2000/svg';
+
+// ─── COLOR FOR STAND ─────────────────────────────────────
+function colorForStand(s) {
+  if (s.tag && s.tag.toLowerCase().includes('sponzor')) return '#C8412B';
+  if (s.tag === 'Premium') return '#B8924A';
+  if (s.tag === 'Large') return '#A24162';
+  if (s.tag === 'Ministarstvo') return '#2B6F6B';
+  if (s.tag === 'Kafić') return '#E89A50';
+  if (s.tag === 'Godišnja') return '#5B2E5A';
+  const area = s.w * s.h;
+  if (area >= 20) return '#A24162';
+  if (area >= 12) return '#C8412B';
+  if (area >= 6)  return '#2B6F6B';
+  return '#4a8edb';
+}
+
+// ═══ FIREBASE KONFIGURACIJA ═══════════════════════════════════
+// VAŽNO: Zalijepi svoj Firebase config ispod.
+// Lokacija: Firebase Console → Project Settings → General → 
+// Your apps → Web app → SDK setup → Config
+//
+// Možeš koristiti ISTI Firebase projekat kao za Energo Paviljon —
+// FIREBASE_PATH dolje je drugačiji pa neće biti konflikta.
+//
+// Nakon što zalijepiš config, idi u Firebase Console → Realtime Database 
+// → Rules i postavi:
+//   {
+//     "rules": {
+//       "women100-floorplan": {
+//         ".read": true,
+//         ".write": true
+//       }
+//     }
+//   }
+// (Ovo dozvoljava svakom sa linkom da čita/piše — za interno korištenje)
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDeSFfiywEwp-zDkuS98g1ajrDreiF7c4s",
+  authDomain: "energo100-aec37.firebaseapp.com",
+  databaseURL: "https://energo100-aec37-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "energo100-aec37",
+  storageBucket: "energo100-aec37.firebasestorage.app",
+  messagingSenderId: "951729772271",
+  appId: "1:951729772271:web:6b1f47535cbff74d24ed1a"
+};
+const FIREBASE_PATH = 'women100-floorplan/v1';
+
+// ═══════════════════════════════════════════════════════════════
+
+const STORAGE_KEY = 'women100-floorplan-v3';
+const clientId = Math.random().toString(36).slice(2, 10);
+let useFirebase = false;
+let firebaseDB = null;
+let saveTimer = null;
+let lastSavedTs = 0;
+
+function initBackend() {
+  const isConfigured = FIREBASE_CONFIG.apiKey &&
+    FIREBASE_CONFIG.apiKey !== "ZAMIJENI_SA_TVOJIM_API_KEY" &&
+    FIREBASE_CONFIG.databaseURL &&
+    !FIREBASE_CONFIG.databaseURL.includes('TVOJ-PROJEKT');
+
+  if (isConfigured && typeof firebase !== 'undefined') {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      firebaseDB = firebase.database();
+      useFirebase = true;
+      listenFirebase();
+      console.log('🔥 Firebase backend aktivan, klijent:', clientId);
+      return true;
+    } catch (e) {
+      console.error('Firebase init error:', e);
+      useFirebase = false;
+    }
+  } else {
+    console.log('ℹ Firebase nije konfigurisan, koristim Claude storage fallback');
+  }
+  return false;
+}
+
+function applyDataToState(data) {
+  state.stands = data.stands || [];
+  state.pending = data.pending || [];
+  state.aisles = data.aisles || [];
+  state.hall = data.hall || state.hall;
+  state.bina = data.bina || state.bina;
+  state.audience = data.audience || null;  // null → ensureAudience() će postaviti
+  state.flags = { ...state.flags, ...(data.flags || {}) };
+  nextId = data.nextId || (Math.max(0, ...state.stands.map(s => s.id), ...state.pending.map(s => s.id), ...state.aisles.map(a => a.id)) + 1);
+}
+
+function listenFirebase() {
+  if (!firebaseDB) return;
+  firebaseDB.ref(FIREBASE_PATH).on('value', (snap) => {
+    const data = snap.val();
+    if (!data) return;
+    if (data.clientId === clientId) return; // ignoriši svoju izmjenu
+    // Ignoriši ako je naša lokalna izmjena bila u zadnjih 1s
+    if (Date.now() - lastSavedTs < 1000) return;
+    applyDataToState(data);
+    render();
+    toast('🔥 Sinhronizovan novi raspored', 'success');
+  });
+}
+
+async function saveState() {
+  const statusPrefix = useFirebase ? '🔥' : '●';
+  setStatus('saving', statusPrefix + ' spremam…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      const payload = {
+        stands: state.stands,
+        pending: state.pending,
+        aisles: state.aisles,
+        hall: state.hall,
+        bina: state.bina,
+        audience: state.audience,
+        flags: state.flags,
+        nextId,
+        clientId,
+        ts: Date.now()
+      };
+      lastSavedTs = Date.now();
+      if (useFirebase && firebaseDB) {
+        await firebaseDB.ref(FIREBASE_PATH).set(payload);
+        setStatus('saved', '✓ sinhronizovano · 🔥 Firebase');
+        setTimeout(() => setStatus('idle', '🔥 Firebase'), 1800);
+      } else if (window.storage) {
+        await window.storage.set(STORAGE_KEY, JSON.stringify(payload), true);
+        setStatus('saved', '✓ sačuvano · sinhronizirano');
+        setTimeout(() => setStatus('idle', '●  Claude storage'), 1800);
+      } else {
+        // Lokalni fallback
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
+        setStatus('saved', '✓ lokalno');
+        setTimeout(() => setStatus('idle', '⚠ samo lokalno'), 1800);
+      }
+    } catch (e) {
+      console.error('save error', e);
+      setStatus('error', '⚠ greška: ' + e.message);
+    }
+  }, 350);
+}
+
+async function loadState() {
+  try {
+    let data = null;
+
+    if (useFirebase && firebaseDB) {
+      const snap = await firebaseDB.ref(FIREBASE_PATH).once('value');
+      data = snap.val();
+    } else if (window.storage) {
+      const r = await window.storage.get(STORAGE_KEY, true);
+      if (r && r.value) data = JSON.parse(r.value);
+    } else {
+      try {
+        const v = localStorage.getItem(STORAGE_KEY);
+        if (v) data = JSON.parse(v);
+      } catch (e) {}
+    }
+
+    if (data) {
+      applyDataToState(data);
+      const src = useFirebase ? '🔥 Firebase' : (window.storage ? 'Claude' : 'localStorage');
+      setStatus('saved', '✓ učitano · ' + src);
+      setTimeout(() => setStatus('idle', useFirebase ? '🔥 Firebase' : '●  ' + (window.storage ? 'Claude' : 'lokalno')), 1500);
+    } else {
+      seedInitial();
+      await saveState();
+    }
+  } catch (e) {
+    console.error('load error', e);
+    seedInitial();
+  }
+}
+
+function seedInitial() {
+  state.pending = INITIAL_STANDS.map(s => ({
+    id: nextId++, name: s.n, w: s.w, h: s.h, tag: s.tag
+  }));
+  state.stands = [];
+  state.audience = null;  // → ensureAudience() postavi iz BINA pozicije
+}
+
+function setStatus(kind, text) {
+  const el = document.getElementById('status');
+  el.className = 'status ' + kind;
+  el.textContent = text;
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+function toast(msg, kind = '') {
+  const box = document.getElementById('toast-box');
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    el.style.transition = 'all 0.3s';
+    setTimeout(() => el.remove(), 300);
+  }, 2200);
+}
+
+// ─── SVG CANVAS ───────────────────────────────────────────
+const canvas = document.getElementById('canvas');
+let svgWidth = 0, svgHeight = 0;
+
+function resizeCanvas() {
+  const r = canvas.getBoundingClientRect();
+  svgWidth = r.width;
+  svgHeight = r.height;
+  canvas.setAttribute('viewBox', `0 0 ${svgWidth} ${svgHeight}`);
+  render();
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+// ─── COORDINATE MATH ─────────────────────────────────────
+// World coords: meters. Origin at hall top-left.
+// Screen: pixels. Centered with zoom + pan.
+function worldOriginPx() {
+  const px = SCALE * state.view.zoom;
+  const ox = (svgWidth - state.hall.w * px) / 2 + state.view.panX;
+  const oy = (svgHeight - state.hall.h * px) / 2 + state.view.panY;
+  return { ox, oy, px };
+}
+function w2s(x, y) {
+  const { ox, oy, px } = worldOriginPx();
+  return { x: ox + x * px, y: oy + y * px };
+}
+function s2w(x, y) {
+  const { ox, oy, px } = worldOriginPx();
+  return { x: (x - ox) / px, y: (y - oy) / px };
+}
+
+function svgPoint(evt) {
+  const r = canvas.getBoundingClientRect();
+  return { x: evt.clientX - r.left, y: evt.clientY - r.top };
+}
+
+// ─── RENDER ───────────────────────────────────────────────
+function render() {
+  if (!svgWidth) return;
+  const { ox, oy, px } = worldOriginPx();
+  const HW = state.hall.w * px;
+  const HH = state.hall.h * px;
+
+  canvas.innerHTML = '';
+
+  // DEFS for patterns
+  const defs = el('defs');
+  defs.innerHTML = `
+    <pattern id="paper-noise" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#F6F2EA"/>
+    </pattern>
+    <pattern id="bina-hatch" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(246,242,234,0.18)" stroke-width="1"/>
+    </pattern>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  `;
+  canvas.appendChild(defs);
+
+  // OUTSIDE: paper texture (decorative)
+  const bg = el('rect', { x: 0, y: 0, width: svgWidth, height: svgHeight, fill: 'transparent' });
+  canvas.appendChild(bg);
+
+  // HALL FLOOR
+  const floor = el('rect', {
+    x: ox, y: oy, width: HW, height: HH,
+    fill: '#F0EDE3',
+    stroke: '#1A1814',
+    'stroke-width': 2
+  });
+  canvas.appendChild(floor);
+
+  // GRID
+  if (state.flags.grid) {
+    const grid = el('g', { 'pointer-events': 'none' });
+    const step = px; // 1m
+    for (let x = 0; x <= state.hall.w; x++) {
+      const xp = ox + x * step;
+      const isBold = x % 5 === 0;
+      grid.appendChild(el('line', {
+        x1: xp, y1: oy, x2: xp, y2: oy + HH,
+        stroke: isBold ? 'rgba(26,24,20,0.13)' : 'rgba(26,24,20,0.05)',
+        'stroke-width': isBold ? 0.75 : 0.5
+      }));
+    }
+    for (let y = 0; y <= state.hall.h; y++) {
+      const yp = oy + y * step;
+      const isBold = y % 5 === 0;
+      grid.appendChild(el('line', {
+        x1: ox, y1: yp, x2: ox + HW, y2: yp,
+        stroke: isBold ? 'rgba(26,24,20,0.13)' : 'rgba(26,24,20,0.05)',
+        'stroke-width': isBold ? 0.75 : 0.5
+      }));
+    }
+    canvas.appendChild(grid);
+  }
+
+  // RULER / measurements — na sve 4 strane sa istaknutim oznakama
+  const ruler = el('g', { 'pointer-events': 'none' });
+  if (state.flags.ruler !== false) {
+    const rulerColor = 'rgba(26,24,20,0.55)';
+    const rulerLineColor = 'rgba(26,24,20,0.3)';
+    const tickMajor = 6, tickMinor = 3;
+    
+    // GORNJI ruler
+    for (let x = 0; x <= state.hall.w; x++) {
+      const xp = ox + x * px;
+      const isMajor = x % 5 === 0;
+      ruler.appendChild(el('line', {
+        x1: xp, y1: oy - tickMajor, x2: xp, y2: oy - (isMajor ? 0 : tickMajor - tickMinor),
+        stroke: rulerLineColor, 'stroke-width': isMajor ? 1 : 0.6
+      }));
+      if (isMajor) {
+        ruler.appendChild(el('text', {
+          x: xp, y: oy - 10,
+          'font-family': 'JetBrains Mono', 'font-size': 10, 'font-weight': 600,
+          fill: rulerColor, 'text-anchor': 'middle'
+        }, x.toString()));
+      }
+    }
+    // DONJI ruler
+    for (let x = 0; x <= state.hall.w; x++) {
+      const xp = ox + x * px;
+      const isMajor = x % 5 === 0;
+      ruler.appendChild(el('line', {
+        x1: xp, y1: oy + HH, x2: xp, y2: oy + HH + (isMajor ? tickMajor : tickMinor),
+        stroke: rulerLineColor, 'stroke-width': isMajor ? 1 : 0.6
+      }));
+      if (isMajor) {
+        ruler.appendChild(el('text', {
+          x: xp, y: oy + HH + tickMajor + 11,
+          'font-family': 'JetBrains Mono', 'font-size': 10, 'font-weight': 600,
+          fill: rulerColor, 'text-anchor': 'middle'
+        }, x.toString()));
+      }
+    }
+    // LIJEVI ruler
+    for (let y = 0; y <= state.hall.h; y++) {
+      const yp = oy + y * px;
+      const isMajor = y % 5 === 0;
+      ruler.appendChild(el('line', {
+        x1: ox - tickMajor, y1: yp, x2: ox - (isMajor ? 0 : tickMajor - tickMinor), y2: yp,
+        stroke: rulerLineColor, 'stroke-width': isMajor ? 1 : 0.6
+      }));
+      if (isMajor) {
+        ruler.appendChild(el('text', {
+          x: ox - 10, y: yp + 3.5,
+          'font-family': 'JetBrains Mono', 'font-size': 10, 'font-weight': 600,
+          fill: rulerColor, 'text-anchor': 'end'
+        }, y.toString()));
+      }
+    }
+    // DESNI ruler
+    for (let y = 0; y <= state.hall.h; y++) {
+      const yp = oy + y * px;
+      const isMajor = y % 5 === 0;
+      ruler.appendChild(el('line', {
+        x1: ox + HW, y1: yp, x2: ox + HW + (isMajor ? tickMajor : tickMinor), y2: yp,
+        stroke: rulerLineColor, 'stroke-width': isMajor ? 1 : 0.6
+      }));
+      if (isMajor) {
+        ruler.appendChild(el('text', {
+          x: ox + HW + tickMajor + 5, y: yp + 3.5,
+          'font-family': 'JetBrains Mono', 'font-size': 10, 'font-weight': 600,
+          fill: rulerColor, 'text-anchor': 'start'
+        }, y.toString()));
+      }
+    }
+    // Oznaka jedinica
+    ruler.appendChild(el('text', {
+      x: ox - 10, y: oy - 10,
+      'font-family': 'JetBrains Mono', 'font-size': 8,
+      fill: 'rgba(26,24,20,0.4)', 'text-anchor': 'end'
+    }, 'm'));
+  }
+  canvas.appendChild(ruler);
+
+  // CENTRALNA LINIJA — uzduž (dijeli salu na pola po širini)
+  if (state.flags.centerLine !== false) {
+    const cx = ox + (state.hall.w / 2) * px;
+    canvas.appendChild(el('line', {
+      x1: cx, y1: oy, x2: cx, y2: oy + HH,
+      stroke: 'rgba(200,65,43,0.35)', 'stroke-width': 1,
+      'stroke-dasharray': '6 4',
+      'pointer-events': 'none'
+    }));
+    // Mala oznaka na vrhu
+    canvas.appendChild(el('text', {
+      x: cx, y: oy + 14,
+      'font-family': 'Fraunces', 'font-size': 9, 'font-style': 'italic',
+      fill: 'rgba(200,65,43,0.5)', 'text-anchor': 'middle',
+      'letter-spacing': '0.15em',
+      'pointer-events': 'none'
+    }, '— osa simetrije —'));
+  }
+
+  // BINA — 10×10 sa stepenicama na prednjoj strani
+  const binaG = el('g');
+  const binaPos = w2s(state.bina.x, state.bina.y);
+  const bw = state.bina.w * px;
+  const bh = state.bina.h * px;
+  
+  // Bina shadow / podloga
+  binaG.appendChild(el('rect', {
+    x: binaPos.x, y: binaPos.y + 3,
+    width: bw, height: bh,
+    fill: 'rgba(14,13,11,0.18)',
+    'pointer-events': 'none'
+  }));
+  // Glavna bina
+  binaG.appendChild(el('rect', {
+    x: binaPos.x, y: binaPos.y,
+    width: bw, height: bh,
+    fill: '#1A1814',
+    stroke: '#0E0D0B', 'stroke-width': 1.5,
+    'data-area': 'bina',
+    style: 'cursor: move;'
+  }));
+  // Tekstura
+  binaG.appendChild(el('rect', {
+    x: binaPos.x, y: binaPos.y,
+    width: bw, height: bh,
+    fill: 'url(#bina-hatch)',
+    'pointer-events': 'none'
+  }));
+  // Border highlight
+  binaG.appendChild(el('rect', {
+    x: binaPos.x + 4, y: binaPos.y + 4,
+    width: bw - 8, height: bh - 8,
+    fill: 'none',
+    stroke: 'rgba(246,242,234,0.18)', 'stroke-width': 0.8,
+    'pointer-events': 'none'
+  }));
+  // BINA label
+  binaG.appendChild(el('text', {
+    x: binaPos.x + bw / 2,
+    y: binaPos.y + bh / 2 - 6,
+    'font-family': 'Fraunces', 'font-size': Math.min(32, bw / 5),
+    fill: '#F6F2EA', 'text-anchor': 'middle',
+    'font-weight': 700, 'letter-spacing': '0.2em',
+    'pointer-events': 'none'
+  }, 'BINA'));
+  binaG.appendChild(el('text', {
+    x: binaPos.x + bw / 2,
+    y: binaPos.y + bh / 2 + 14,
+    'font-family': 'JetBrains Mono', 'font-size': 10,
+    fill: 'rgba(246,242,234,0.55)', 'text-anchor': 'middle',
+    'font-weight': 500, 'letter-spacing': '0.1em',
+    'pointer-events': 'none'
+  }, `${state.bina.w}×${state.bina.h} m`));
+
+  // STEPENICE — 3 stepenice ispred bine (na sredini prednje strane)
+  const stairsW = state.bina.w * 0.5; // pola širine bine
+  const stairsX = state.bina.x + (state.bina.w - stairsW) / 2;
+  const stairsY = state.bina.y + state.bina.h;
+  const stepCount = 3;
+  for (let i = 0; i < stepCount; i++) {
+    const stepInset = i * 0.05; // svaka stepenica malo uža
+    const sw = (stairsW - 2 * stepInset * stairsW) * px;
+    const sx = (stairsX + stepInset * stairsW) * px + ox;
+    const sy = (stairsY + i * (STAIRS_DEPTH / stepCount)) * px + oy;
+    const sH = (STAIRS_DEPTH / stepCount) * px;
+    binaG.appendChild(el('rect', {
+      x: sx, y: sy, width: sw, height: sH,
+      fill: i === 0 ? '#2A2925' : i === 1 ? '#3A3935' : '#4A4945',
+      stroke: '#0E0D0B', 'stroke-width': 0.6,
+      'pointer-events': 'none'
+    }));
+  }
+  canvas.appendChild(binaG);
+
+  // POLUKRUG STOLICA — auditorij okrenut prema bini (NEZAVISAN OD BINE)
+  ensureAudience();
+  const audCenter = state.audience;
+  const audCenterPx = w2s(audCenter.cx, audCenter.cy);
+  const isAudSel = state.ui.selectedArea === 'audience';
+  const audG = el('g', {});
+  // Rotacija oko centra polukruga
+  if (audCenter.rot) {
+    audG.setAttribute('transform', `rotate(${audCenter.rot} ${audCenterPx.x} ${audCenterPx.y})`);
+  }
+
+  // Tanka pozadinska sjenka semikruga (i ujedno hit-rect za selekciju/drag)
+  const bgArcR = audCenter.rMax * px + 8;
+  audG.appendChild(el('path', {
+    d: `M ${audCenterPx.x - bgArcR} ${audCenterPx.y} A ${bgArcR} ${bgArcR} 0 0 0 ${audCenterPx.x + bgArcR} ${audCenterPx.y} Z`,
+    fill: isAudSel ? 'rgba(200,65,43,0.10)' : 'rgba(184,146,74,0.06)',
+    stroke: isAudSel ? '#C8412B' : 'rgba(184,146,74,0.35)',
+    'stroke-width': isAudSel ? 1.6 : 0.8,
+    'stroke-dasharray': '3 3',
+    'data-area': 'audience',
+    style: 'cursor: move;'
+  }));
+  
+  // Stolice u 4 koncentrična polukruga
+  const arcs = [
+    { r: 1.8, spacing: 0.55 },
+    { r: 3.0, spacing: 0.55 },
+    { r: 4.2, spacing: 0.55 },
+    { r: 5.4, spacing: 0.55 },
+    { r: 6.4, spacing: 0.55 }
+  ];
+  
+  let totalChairs = 0;
+  for (const arc of arcs) {
+    if (arc.r > audCenter.rMax) break;
+    const circumference = Math.PI * arc.r;
+    const numChairs = Math.floor(circumference / arc.spacing);
+    totalChairs += numChairs;
+    for (let i = 0; i < numChairs; i++) {
+      const t = i / (numChairs - 1 || 1);
+      const a2 = t * Math.PI;
+      const xPx = (audCenter.cx + arc.r * Math.cos(a2)) * px + ox;
+      const yPx = (audCenter.cy + arc.r * Math.sin(a2)) * px + oy;
+      audG.appendChild(el('rect', {
+        x: xPx - 4, y: yPx - 3,
+        width: 8, height: 6,
+        rx: 1.5,
+        fill: 'rgba(14,13,11,0.55)',
+        stroke: 'rgba(14,13,11,0.7)', 'stroke-width': 0.4,
+        'pointer-events': 'none'
+      }));
+    }
+  }
+  // Label
+  audG.appendChild(el('text', {
+    x: audCenterPx.x, y: audCenterPx.y + audCenter.rMax * px + 22,
+    'font-family': 'Fraunces', 'font-size': 11,
+    fill: 'rgba(26,24,20,0.55)', 'text-anchor': 'middle',
+    'font-weight': 600, 'letter-spacing': '0.2em',
+    'font-style': 'italic',
+    'pointer-events': 'none'
+  }, `auditorij · ~${totalChairs} stolica`));
+
+  // Rotacijska hvataljka kad je auditorij selektovan
+  if (isAudSel) {
+    // Linija od centra do hvataljke (sjever)
+    audG.appendChild(el('line', {
+      x1: audCenterPx.x, y1: audCenterPx.y - 4,
+      x2: audCenterPx.x, y2: audCenterPx.y - 32,
+      stroke: '#C8412B', 'stroke-width': 1.5,
+      'stroke-dasharray': '3 2',
+      'pointer-events': 'none'
+    }));
+    audG.appendChild(el('circle', {
+      cx: audCenterPx.x, cy: audCenterPx.y - 40,
+      r: 13, fill: '#F6F2EA',
+      stroke: '#C8412B', 'stroke-width': 2,
+      'data-area-handle': 'rotate',
+      style: 'cursor: grab; filter: drop-shadow(0 1px 3px rgba(14,13,11,0.2));'
+    }));
+    audG.appendChild(el('path', {
+      d: `M ${audCenterPx.x - 5} ${audCenterPx.y - 42} A 5.5 5.5 0 1 1 ${audCenterPx.x + 5} ${audCenterPx.y - 39}`,
+      stroke: '#C8412B', 'stroke-width': 1.8, fill: 'none',
+      'stroke-linecap': 'round',
+      'pointer-events': 'none'
+    }));
+    audG.appendChild(el('polygon', {
+      points: `${audCenterPx.x + 5},${audCenterPx.y - 39} ${audCenterPx.x + 8},${audCenterPx.y - 37} ${audCenterPx.x + 4},${audCenterPx.y - 36}`,
+      fill: '#C8412B',
+      'pointer-events': 'none'
+    }));
+  }
+
+  canvas.appendChild(audG);
+
+  // ENTRANCE arrow (bottom)
+  const entG = el('g', { 'pointer-events': 'none' });
+  const entX = ox + HW * 0.5;
+  const entY = oy + HH + 12;
+  entG.appendChild(el('path', {
+    d: `M ${entX - 18} ${entY + 7} L ${entX} ${entY - 5} L ${entX + 18} ${entY + 7}`,
+    stroke: '#C8412B', 'stroke-width': 2, fill: 'none',
+    'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+  }));
+  entG.appendChild(el('text', {
+    x: entX, y: entY + 24,
+    'font-family': 'Fraunces', 'font-size': 11,
+    fill: '#C8412B', 'text-anchor': 'middle',
+    'font-weight': 600, 'letter-spacing': '0.18em',
+    'font-style': 'italic'
+  }, 'ULAZ'));
+  canvas.appendChild(entG);
+
+  // HODNE LINIJE (zone hodanja) — iscrtano ispod standova
+  const aislesG = el('g');
+  state.aisles.forEach(a => {
+    const ag = el('g', { 'data-aisle-id': a.id, style: 'cursor: move;' });
+    const ap = w2s(a.x, a.y);
+    const aw = a.w * px;
+    const ah = a.h * px;
+    const isSel = state.ui.selectedAisle === a.id;
+
+    // Pozadina (zona)
+    ag.appendChild(el('rect', {
+      x: ap.x, y: ap.y, width: aw, height: ah,
+      fill: isSel ? 'rgba(200,65,43,0.18)' : 'rgba(184,146,74,0.13)',
+      stroke: isSel ? '#C8412B' : 'rgba(184,146,74,0.6)',
+      'stroke-width': isSel ? 2 : 1.2,
+      'stroke-dasharray': '5 3',
+      'data-aisle-id': a.id
+    }));
+
+    // Strelica ←→ ili ↑↓ ovisno o orijentaciji
+    const isHoriz = a.w >= a.h;
+    const arrow = isHoriz ? '↔' : '↕';
+    const fontSize = Math.min(24, Math.min(aw, ah) * 0.5);
+    ag.appendChild(el('text', {
+      x: ap.x + aw / 2, y: ap.y + ah / 2 + fontSize * 0.35,
+      'font-family': 'Manrope', 'font-size': fontSize,
+      fill: 'rgba(184,146,74,0.7)',
+      'text-anchor': 'middle',
+      'font-weight': 600,
+      'pointer-events': 'none'
+    }, arrow));
+    // Label "HOD" ako je dovoljno velika zona
+    if (aw > 60 && ah > 30) {
+      ag.appendChild(el('text', {
+        x: ap.x + aw / 2, y: ap.y + ah / 2 - fontSize * 0.3,
+        'font-family': 'Fraunces', 'font-size': 9,
+        fill: 'rgba(184,146,74,0.55)',
+        'text-anchor': 'middle',
+        'font-style': 'italic',
+        'letter-spacing': '0.18em',
+        'pointer-events': 'none'
+      }, 'HODNA LINIJA'));
+    }
+
+    // Selection handles
+    if (isSel) {
+      const handles = [
+        { id: 'nw', x: ap.x, y: ap.y, cursor: 'nwse-resize' },
+        { id: 'ne', x: ap.x + aw, y: ap.y, cursor: 'nesw-resize' },
+        { id: 'se', x: ap.x + aw, y: ap.y + ah, cursor: 'nwse-resize' },
+        { id: 'sw', x: ap.x, y: ap.y + ah, cursor: 'nesw-resize' },
+        { id: 'n',  x: ap.x + aw / 2, y: ap.y, cursor: 'ns-resize' },
+        { id: 'e',  x: ap.x + aw, y: ap.y + ah / 2, cursor: 'ew-resize' },
+        { id: 's',  x: ap.x + aw / 2, y: ap.y + ah, cursor: 'ns-resize' },
+        { id: 'w',  x: ap.x, y: ap.y + ah / 2, cursor: 'ew-resize' }
+      ];
+      handles.forEach(h => {
+        ag.appendChild(el('rect', {
+          x: h.x - 5, y: h.y - 5, width: 10, height: 10,
+          fill: '#F6F2EA', stroke: '#C8412B', 'stroke-width': 1.5,
+          'data-aisle-handle': h.id,
+          'data-aisle-id': a.id,
+          style: `cursor: ${h.cursor};`
+        }));
+      });
+    }
+    aislesG.appendChild(ag);
+  });
+  canvas.appendChild(aislesG);
+
+  // STANDS
+  const standsG = el('g');
+  state.stands.forEach((s, idx) => {
+    const sg = el('g', { 'data-id': s.id, class: 'stand-group', style: 'cursor: move;' });
+    const sp = w2s(s.x, s.y);
+    const sw = s.w * px;
+    const sh = s.h * px;
+    const fill = colorForStand(s);
+    const isSelected = state.ui.selected === s.id;
+
+    const rot = s.rot || 0;
+    const cx = sp.x + sw / 2;
+    const cy = sp.y + sh / 2;
+    if (rot) sg.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`);
+
+    // shadow
+    sg.appendChild(el('rect', {
+      x: sp.x, y: sp.y + 2, width: sw, height: sh,
+      fill: 'rgba(14,13,11,0.12)', rx: 1,
+      'pointer-events': 'none'
+    }));
+
+    // body
+    sg.appendChild(el('rect', {
+      x: sp.x, y: sp.y, width: sw, height: sh,
+      fill, rx: 1,
+      stroke: isSelected ? '#C8412B' : 'rgba(14,13,11,0.4)',
+      'stroke-width': isSelected ? 2.5 : 0.8
+    }));
+
+    // inner highlight
+    sg.appendChild(el('rect', {
+      x: sp.x + 1, y: sp.y + 1, width: sw - 2, height: sh * 0.35,
+      fill: 'rgba(255,255,255,0.12)', rx: 1,
+      'pointer-events': 'none'
+    }));
+
+    // number badge
+    if (state.flags.numbers) {
+      const badgeR = Math.min(11, Math.max(7, Math.min(sw, sh) / 5));
+      sg.appendChild(el('circle', {
+        cx: sp.x + badgeR + 4, cy: sp.y + badgeR + 4,
+        r: badgeR,
+        fill: 'rgba(14,13,11,0.92)',
+        'pointer-events': 'none'
+      }));
+      sg.appendChild(el('text', {
+        x: sp.x + badgeR + 4, y: sp.y + badgeR + 7.5,
+        'font-family': 'JetBrains Mono', 'font-size': badgeR * 0.95,
+        fill: '#F6F2EA', 'text-anchor': 'middle',
+        'font-weight': 600,
+        'pointer-events': 'none'
+      }, (idx + 1).toString()));
+    }
+
+    // label
+    if (state.flags.labels) {
+      const minDim = Math.min(sw, sh);
+      const fontSize = Math.max(8, Math.min(12, minDim / 7));
+      const nameText = s.name.length > 26 ? s.name.slice(0, 24) + '…' : s.name;
+      sg.appendChild(el('text', {
+        x: sp.x + sw / 2, y: sp.y + sh / 2 + 1,
+        'font-family': 'Manrope', 'font-size': fontSize,
+        fill: 'rgba(246,242,234,0.96)', 'text-anchor': 'middle',
+        'font-weight': 600,
+        'pointer-events': 'none'
+      }, nameText));
+      sg.appendChild(el('text', {
+        x: sp.x + sw / 2, y: sp.y + sh / 2 + fontSize + 4,
+        'font-family': 'JetBrains Mono', 'font-size': fontSize * 0.78,
+        fill: 'rgba(246,242,234,0.65)', 'text-anchor': 'middle',
+        'font-weight': 500,
+        'pointer-events': 'none'
+      }, `${s.w}×${s.h} · ${s.w * s.h}m²`));
+    }
+
+    // selection handles
+    if (isSelected) {
+      const handles = [
+        { id: 'nw', x: sp.x, y: sp.y, cursor: 'nwse-resize' },
+        { id: 'n',  x: sp.x + sw / 2, y: sp.y, cursor: 'ns-resize' },
+        { id: 'ne', x: sp.x + sw, y: sp.y, cursor: 'nesw-resize' },
+        { id: 'e',  x: sp.x + sw, y: sp.y + sh / 2, cursor: 'ew-resize' },
+        { id: 'se', x: sp.x + sw, y: sp.y + sh, cursor: 'nwse-resize' },
+        { id: 's',  x: sp.x + sw / 2, y: sp.y + sh, cursor: 'ns-resize' },
+        { id: 'sw', x: sp.x, y: sp.y + sh, cursor: 'nesw-resize' },
+        { id: 'w',  x: sp.x, y: sp.y + sh / 2, cursor: 'ew-resize' }
+      ];
+      handles.forEach(h => {
+        sg.appendChild(el('rect', {
+          x: h.x - 5, y: h.y - 5, width: 10, height: 10,
+          fill: '#F6F2EA', stroke: '#C8412B', 'stroke-width': 1.5,
+          'data-handle': h.id,
+          'data-id': s.id,
+          style: `cursor: ${h.cursor};`
+        }));
+      });
+      // ROTATION HANDLE — veća, jasnija sa strelicom
+      sg.appendChild(el('line', {
+        x1: sp.x + sw / 2, y1: sp.y - 4,
+        x2: sp.x + sw / 2, y2: sp.y - 28,
+        stroke: '#C8412B', 'stroke-width': 1.5,
+        'stroke-dasharray': '3 2',
+        'pointer-events': 'none'
+      }));
+      // veliki krug pozadina
+      sg.appendChild(el('circle', {
+        cx: sp.x + sw / 2, cy: sp.y - 36,
+        r: 13, fill: '#F6F2EA',
+        stroke: '#C8412B', 'stroke-width': 2,
+        'data-handle': 'rotate',
+        'data-id': s.id,
+        style: 'cursor: grab; filter: drop-shadow(0 1px 3px rgba(14,13,11,0.2));'
+      }));
+      // unutrašnja zaokružena strelica
+      sg.appendChild(el('path', {
+        d: `M ${sp.x + sw/2 - 5} ${sp.y - 38} A 5.5 5.5 0 1 1 ${sp.x + sw/2 + 5} ${sp.y - 35}`,
+        stroke: '#C8412B', 'stroke-width': 1.8, fill: 'none',
+        'stroke-linecap': 'round',
+        'pointer-events': 'none'
+      }));
+      // vrh strelice
+      sg.appendChild(el('polygon', {
+        points: `${sp.x + sw/2 + 5},${sp.y - 35} ${sp.x + sw/2 + 8},${sp.y - 33} ${sp.x + sw/2 + 4},${sp.y - 32}`,
+        fill: '#C8412B',
+        'pointer-events': 'none'
+      }));
+    }
+
+    standsG.appendChild(sg);
+  });
+  canvas.appendChild(standsG);
+
+  // Drawing rect (live preview)
+  if (drawingRect) {
+    const dr = drawingRect;
+    const isAisle = dr.kind === 'aisle';
+    canvas.appendChild(el('rect', {
+      x: dr.sx, y: dr.sy, width: dr.sw, height: dr.sh,
+      fill: isAisle ? 'rgba(184,146,74,0.22)' : 'rgba(200,65,43,0.18)',
+      stroke: isAisle ? '#B8924A' : '#C8412B',
+      'stroke-width': 1.5, 'stroke-dasharray': '4 3',
+      'pointer-events': 'none'
+    }));
+    canvas.appendChild(el('text', {
+      x: dr.sx + dr.sw / 2, y: dr.sy + dr.sh / 2,
+      'font-family': 'JetBrains Mono', 'font-size': 11,
+      fill: '#0E0D0B', 'text-anchor': 'middle',
+      'font-weight': 600,
+      'pointer-events': 'none'
+    }, `${Math.round(dr.sw / px * 10) / 10} × ${Math.round(dr.sh / px * 10) / 10} m`));
+  }
+
+  updateStats();
+  updateCompanyList();
+  updatePropsPanel();
+  document.getElementById('zoom-val').textContent = Math.round(state.view.zoom * 100) + '%';
+  document.getElementById('hall-dim').textContent = `${state.hall.w}×${state.hall.h} m`;
+}
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// ─── UI: COMPANY LIST ────────────────────────────────────
+function updateCompanyList() {
+  const list = document.getElementById('company-list');
+  const search = document.getElementById('search').value.trim().toLowerCase();
+  list.innerHTML = '';
+  const all = [
+    ...state.pending.map(s => ({ ...s, placed: false })),
+    ...state.stands.map(s => ({ id: s.id, name: s.name, w: s.w, h: s.h, tag: s.tag, placed: true }))
+  ];
+  all.sort((a, b) => {
+    if (a.placed !== b.placed) return a.placed ? 1 : -1;
+    return a.name.localeCompare(b.name);
+  });
+  const filtered = search ? all.filter(s => s.name.toLowerCase().includes(search)) : all;
+  filtered.forEach(s => {
+    const item = document.createElement('div');
+    item.className = 'company-item' + (s.placed ? ' placed' : '') + (state.ui.selected === s.id ? ' selected' : '');
+    item.dataset.id = s.id;
+    const tagHtml = s.tag ? `<span class="ci-tag ${s.tag.toLowerCase().replace(/[·\s]+/g,'-')}">${s.tag}</span>` : '';
+    item.innerHTML = `
+      <div class="ci-line">
+        <div class="ci-name">${escapeHtml(s.name)}</div>
+        <div class="ci-size">${s.w}×${s.h}</div>
+      </div>
+      <div class="ci-meta">${tagHtml}${s.w * s.h} m² · ${s.placed ? '✓ postavljeno' : 'čeka raspored'}</div>
+    `;
+    item.addEventListener('click', () => onCompanyClick(s));
+    list.appendChild(item);
+  });
+  document.getElementById('company-count').textContent = all.length;
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function onCompanyClick(s) {
+  if (s.placed) {
+    selectStand(s.id);
+    centerOnStand(s.id);
+  } else {
+    // Place this stand on canvas at center
+    placeCompanyAtCenter(s.id);
+  }
+}
+
+function placeCompanyAtCenter(id) {
+  const idx = state.pending.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  const p = state.pending[idx];
+  const x = Math.max(0, Math.min(state.hall.w - p.w, state.hall.w / 2 - p.w / 2));
+  const y = Math.max(0, Math.min(state.hall.h - p.h, state.hall.h / 2 - p.h / 2));
+  state.stands.push({ id: p.id, name: p.name, w: p.w, h: p.h, x, y, rot: 0, tag: p.tag });
+  state.pending.splice(idx, 1);
+  state.ui.selected = id;
+  saveState();
+  render();
+  toast(`"${p.name}" postavljen u sredinu`, 'success');
+}
+
+function selectStand(id) {
+  state.ui.selected = id;
+  render();
+}
+
+function centerOnStand(id) {
+  const s = state.stands.find(x => x.id === id);
+  if (!s) return;
+  const { px } = worldOriginPx();
+  // Position pan so stand is centered
+  state.view.panX = svgWidth / 2 - (s.x + s.w / 2) * px - (svgWidth - state.hall.w * px) / 2;
+  state.view.panY = svgHeight / 2 - (s.y + s.h / 2) * px - (svgHeight - state.hall.h * px) / 2;
+  render();
+}
+
+// ─── STATS ────────────────────────────────────────────────
+function updateStats() {
+  const all = state.stands.length + state.pending.length;
+  document.getElementById('s-total').textContent = all;
+  document.getElementById('s-placed').textContent = state.stands.length;
+  const standArea = state.stands.reduce((a, s) => a + s.w * s.h, 0);
+  document.getElementById('s-area').innerHTML = standArea + ' <em>m²</em>';
+  const hallArea = state.hall.w * state.hall.h;
+  const util = Math.round(standArea / hallArea * 100);
+  document.getElementById('s-util').innerHTML = util + ' <em>%</em>';
+}
+
+// ─── PROPS PANEL ──────────────────────────────────────────
+function updatePropsPanel() {
+  const panel = document.getElementById('props-panel');
+  const sel = state.ui.selected;
+  const s = state.stands.find(x => x.id === sel);
+  const rotBtn = document.getElementById('btn-rotate-sel');
+  if (!s) {
+    panel.classList.remove('visible');
+    if (rotBtn) rotBtn.style.display = 'none';
+    return;
+  }
+  panel.classList.add('visible');
+  if (rotBtn) rotBtn.style.display = 'inline-block';
+  document.getElementById('props-name').textContent = s.name;
+  document.getElementById('prop-x').value = Math.round(s.x * 10) / 10;
+  document.getElementById('prop-y').value = Math.round(s.y * 10) / 10;
+  document.getElementById('prop-w').value = s.w;
+  document.getElementById('prop-h').value = s.h;
+  document.getElementById('prop-rot').value = s.rot || 0;
+}
+
+['prop-x', 'prop-y', 'prop-w', 'prop-h', 'prop-rot'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => {
+    const s = state.stands.find(x => x.id === state.ui.selected);
+    if (!s) return;
+    s.x = parseFloat(document.getElementById('prop-x').value) || 0;
+    s.y = parseFloat(document.getElementById('prop-y').value) || 0;
+    s.w = Math.max(0.5, parseFloat(document.getElementById('prop-w').value) || 1);
+    s.h = Math.max(0.5, parseFloat(document.getElementById('prop-h').value) || 1);
+    s.rot = parseFloat(document.getElementById('prop-rot').value) || 0;
+    saveState();
+    render();
+  });
+});
+
+// Helper: rotira odabrani stand 90° (swap w/h) sa klampovanjem unutar sale
+function rotateSelected90() {
+  const s = state.stands.find(x => x.id === state.ui.selected);
+  if (!s) {
+    toast('Prvo odaberi stand');
+    return false;
+  }
+  [s.w, s.h] = [s.h, s.w];
+  // Klampuj poziciju da stand ostane unutar sale
+  s.x = Math.max(0, Math.min(state.hall.w - s.w, s.x));
+  s.y = Math.max(0, Math.min(state.hall.h - s.h, s.y));
+  saveState();
+  render();
+  return true;
+}
+
+document.getElementById('prop-rotate90').addEventListener('click', () => {
+  rotateSelected90();
+});
+
+document.getElementById('btn-rotate-sel').addEventListener('click', () => {
+  if (rotateSelected90()) toast(`Rotirano 90°`, 'success');
+});
+
+document.getElementById('prop-unplace').addEventListener('click', () => {
+  const s = state.stands.find(x => x.id === state.ui.selected);
+  if (!s) return;
+  state.pending.push({ id: s.id, name: s.name, w: s.w, h: s.h, tag: s.tag });
+  state.stands = state.stands.filter(x => x.id !== s.id);
+  state.ui.selected = null;
+  saveState();
+  render();
+  toast('Vraćeno u listu kompanija');
+});
+
+document.getElementById('prop-delete').addEventListener('click', () => {
+  const s = state.stands.find(x => x.id === state.ui.selected);
+  if (!s) return;
+  if (!confirm(`Obrisati "${s.name}"?`)) return;
+  state.stands = state.stands.filter(x => x.id !== s.id);
+  state.ui.selected = null;
+  saveState();
+  render();
+  toast('Obrisano', 'success');
+});
+
+// ─── TOOLS ─────────────────────────────────────────────────
+document.querySelectorAll('.tool').forEach(b => {
+  b.addEventListener('click', () => {
+    setTool(b.dataset.tool);
+  });
+});
+
+function setTool(t) {
+  state.ui.tool = t;
+  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('active', b.dataset.tool === t));
+  canvas.className = 'tool-' + t;
+}
+
+// ─── INTERACTION ──────────────────────────────────────────
+let dragMode = null;
+let dragStart = null;
+let dragOrig = null;
+let drawingRect = null;
+
+canvas.addEventListener('dblclick', (e) => {
+  const t = e.target;
+  const standId = t.closest('[data-id]')?.getAttribute('data-id');
+  if (!standId) return;
+  const id = parseInt(standId);
+  state.ui.selected = id;
+  rotateSelected90();
+  toast('Rotirano 90°', 'success');
+});
+
+canvas.addEventListener('mousedown', (e) => {
+  const p = svgPoint(e);
+  const t = e.target;
+  const handleId = t.getAttribute('data-handle');
+  const standId = t.closest('[data-id]')?.getAttribute('data-id');
+  const areaId = t.getAttribute('data-area');
+  const areaHandle = t.getAttribute('data-area-handle');
+  const aisleHandle = t.getAttribute('data-aisle-handle');
+  const aisleId = t.closest('[data-aisle-id]')?.getAttribute('data-aisle-id');
+
+  // PAN tool or space-pan
+  if (state.ui.tool === 'pan' || e.button === 1 || spaceDown) {
+    dragMode = 'pan';
+    dragStart = p;
+    dragOrig = { panX: state.view.panX, panY: state.view.panY };
+    canvas.classList.add('grabbing');
+    return;
+  }
+
+  // DRAW tool (stand)
+  if (state.ui.tool === 'draw') {
+    const { px } = worldOriginPx();
+    const w = s2w(p.x, p.y);
+    drawingRect = { startWorld: w, startScreen: p, sx: p.x, sy: p.y, sw: 0, sh: 0, kind: 'stand' };
+    dragMode = 'draw';
+    return;
+  }
+
+  // AISLE tool — crta hodnu liniju
+  if (state.ui.tool === 'aisle') {
+    const { px } = worldOriginPx();
+    const w = s2w(p.x, p.y);
+    drawingRect = { startWorld: w, startScreen: p, sx: p.x, sy: p.y, sw: 0, sh: 0, kind: 'aisle' };
+    dragMode = 'draw';
+    return;
+  }
+
+  // DELETE tool
+  if (state.ui.tool === 'delete') {
+    if (aisleId) {
+      const id = parseInt(aisleId);
+      state.aisles = state.aisles.filter(x => x.id !== id);
+      state.ui.selectedAisle = null;
+      saveState();
+      render();
+      toast('Hodna linija obrisana');
+      return;
+    }
+    if (standId) {
+      const id = parseInt(standId);
+      const s = state.stands.find(x => x.id === id);
+      if (s) {
+        state.stands = state.stands.filter(x => x.id !== id);
+        state.ui.selected = null;
+        saveState();
+        render();
+        toast(`"${s.name}" obrisan`);
+      }
+      return;
+    }
+    return;
+  }
+
+  // SELECT TOOL — aisle handle clicked
+  if (aisleHandle) {
+    const id = parseInt(aisleId);
+    const a = state.aisles.find(x => x.id === id);
+    if (!a) return;
+    dragMode = 'aisle-resize';
+    dragStart = p;
+    dragOrig = { x: a.x, y: a.y, w: a.w, h: a.h, handle: aisleHandle, id };
+    return;
+  }
+
+  // SELECT TOOL — aisle clicked (and not stand)
+  if (aisleId && !standId) {
+    const id = parseInt(aisleId);
+    state.ui.selectedAisle = id;
+    state.ui.selected = null;
+    const a = state.aisles.find(x => x.id === id);
+    if (a) {
+      dragMode = 'aisle-move';
+      dragStart = p;
+      dragOrig = { x: a.x, y: a.y, id };
+    }
+    render();
+    return;
+  }
+
+  // SELECT TOOL — handle clicked (stand)
+  if (handleId) {
+    const id = parseInt(standId);
+    const s = state.stands.find(x => x.id === id);
+    if (!s) return;
+    if (handleId === 'rotate') {
+      dragMode = 'rotate';
+      dragStart = p;
+      dragOrig = { rot: s.rot || 0, cx: s.x + s.w / 2, cy: s.y + s.h / 2, id };
+    } else {
+      dragMode = 'resize';
+      dragStart = p;
+      dragOrig = { x: s.x, y: s.y, w: s.w, h: s.h, handle: handleId, id };
+    }
+    return;
+  }
+
+  // SELECT TOOL — stand clicked
+  if (standId) {
+    const id = parseInt(standId);
+    state.ui.selected = id;
+    state.ui.selectedAisle = null;
+    state.ui.selectedArea = null;
+    const s = state.stands.find(x => x.id === id);
+    if (s) {
+      dragMode = 'move';
+      dragStart = p;
+      dragOrig = { x: s.x, y: s.y, id };
+    }
+    render();
+    return;
+  }
+
+  // SELECT TOOL — audience rotation handle
+  if (areaHandle === 'rotate' && state.ui.selectedArea === 'audience') {
+    ensureAudience();
+    dragMode = 'audience-rotate';
+    dragStart = p;
+    dragOrig = { rot: state.audience.rot || 0, cx: state.audience.cx, cy: state.audience.cy };
+    return;
+  }
+
+  // SELECT TOOL — audience clicked (hit rect)
+  if (areaId === 'audience') {
+    ensureAudience();
+    state.ui.selectedArea = 'audience';
+    state.ui.selected = null;
+    state.ui.selectedAisle = null;
+    dragMode = 'audience-move';
+    dragStart = p;
+    dragOrig = { cx: state.audience.cx, cy: state.audience.cy };
+    render();
+    return;
+  }
+
+  // SELECT TOOL — bina clicked
+  if (areaId === 'bina') {
+    state.ui.selectedArea = null;
+    dragMode = 'move-area';
+    dragStart = p;
+    const a = state.bina;
+    dragOrig = { x: a.x, y: a.y, area: 'bina' };
+    return;
+  }
+
+  // SELECT TOOL — empty click + size chip pending
+  if (state.ui.pendingSize) {
+    const w = s2w(p.x, p.y);
+    const ps = state.ui.pendingSize;
+    addNewStand({
+      name: `Stand ${state.stands.length + 1}`,
+      w: ps.w, h: ps.h,
+      x: Math.max(0, Math.min(state.hall.w - ps.w, w.x - ps.w / 2)),
+      y: Math.max(0, Math.min(state.hall.h - ps.h, w.y - ps.h / 2))
+    });
+    state.ui.pendingSize = null;
+    document.querySelectorAll('.size-chip').forEach(c => c.style.borderColor = '');
+    return;
+  }
+
+  // empty click — deselect svi
+  state.ui.selected = null;
+  state.ui.selectedAisle = null;
+  state.ui.selectedArea = null;
+  render();
+});
+
+canvas.addEventListener('mousemove', (e) => {
+  const p = svgPoint(e);
+
+  // Hover info
+  const target = e.target;
+  const standId = target.closest('[data-id]')?.getAttribute('data-id');
+  if (standId) {
+    const s = state.stands.find(x => x.id === parseInt(standId));
+    if (s) document.getElementById('hover-info').textContent = `${s.name} (${s.w}×${s.h})`;
+  } else {
+    const w = s2w(p.x, p.y);
+    if (w.x >= 0 && w.y >= 0 && w.x <= state.hall.w && w.y <= state.hall.h) {
+      document.getElementById('hover-info').textContent = `x=${w.x.toFixed(1)} y=${w.y.toFixed(1)}`;
+    } else {
+      document.getElementById('hover-info').textContent = '—';
+    }
+  }
+
+  if (!dragMode) return;
+
+  if (dragMode === 'pan') {
+    state.view.panX = dragOrig.panX + (p.x - dragStart.x);
+    state.view.panY = dragOrig.panY + (p.y - dragStart.y);
+    render();
+    return;
+  }
+
+  if (dragMode === 'draw') {
+    drawingRect.sw = p.x - drawingRect.sx;
+    drawingRect.sh = p.y - drawingRect.sy;
+    if (drawingRect.sw < 0) { drawingRect.sx = p.x; drawingRect.sw = -drawingRect.sw; }
+    if (drawingRect.sh < 0) { drawingRect.sy = p.y; drawingRect.sh = -drawingRect.sh; }
+    render();
+    return;
+  }
+
+  if (dragMode === 'move') {
+    const s = state.stands.find(x => x.id === dragOrig.id);
+    if (!s) return;
+    const { px } = worldOriginPx();
+    const dx = (p.x - dragStart.x) / px;
+    const dy = (p.y - dragStart.y) / px;
+    let nx = dragOrig.x + dx;
+    let ny = dragOrig.y + dy;
+    // Snap (osim ako shift) — sa magnetnim zidovima u zoni 0.4m
+    if (!e.shiftKey) {
+      nx = snapPos(nx, state.hall.w - s.w);
+      ny = snapPos(ny, state.hall.h - s.h);
+    }
+    // Final clamp
+    nx = Math.max(0, Math.min(state.hall.w - s.w, nx));
+    ny = Math.max(0, Math.min(state.hall.h - s.h, ny));
+    s.x = nx;
+    s.y = ny;
+    render();
+    return;
+  }
+
+  if (dragMode === 'audience-move') {
+    ensureAudience();
+    const { px } = worldOriginPx();
+    const dx = (p.x - dragStart.x) / px;
+    const dy = (p.y - dragStart.y) / px;
+    let ncx = dragOrig.cx + dx;
+    let ncy = dragOrig.cy + dy;
+    if (!e.shiftKey) {
+      ncx = Math.round(ncx * 2) / 2;
+      ncy = Math.round(ncy * 2) / 2;
+    }
+    state.audience.cx = Math.max(0, Math.min(state.hall.w, ncx));
+    state.audience.cy = Math.max(0, Math.min(state.hall.h, ncy));
+    render();
+    return;
+  }
+
+  if (dragMode === 'audience-rotate') {
+    ensureAudience();
+    const { px, ox, oy } = worldOriginPx();
+    const cxPx = ox + dragOrig.cx * px;
+    const cyPx = oy + dragOrig.cy * px;
+    const a = Math.atan2(p.y - cyPx, p.x - cxPx) * 180 / Math.PI + 90;
+    let snap = a;
+    if (e.shiftKey) {
+      snap = Math.round(a / 15) * 15;
+    } else {
+      snap = Math.round(a / 45) * 45;  // 45° snap za auditorij (8 orijentacija)
+    }
+    state.audience.rot = ((snap % 360) + 360) % 360;
+    render();
+    return;
+  }
+
+  if (dragMode === 'move-area') {
+    const a = state[dragOrig.area];
+    const { px } = worldOriginPx();
+    const dx = (p.x - dragStart.x) / px;
+    const dy = (p.y - dragStart.y) / px;
+    let nx = dragOrig.x + dx;
+    let ny = dragOrig.y + dy;
+    if (!e.shiftKey) {
+      nx = snapPos(nx, state.hall.w - a.w);
+      ny = snapPos(ny, state.hall.h - a.h);
+    }
+    a.x = Math.max(0, Math.min(state.hall.w - a.w, nx));
+    a.y = Math.max(0, Math.min(state.hall.h - a.h, ny));
+    render();
+    return;
+  }
+
+  if (dragMode === 'resize') {
+    const s = state.stands.find(x => x.id === dragOrig.id);
+    if (!s) return;
+    const { px } = worldOriginPx();
+    const dxw = (p.x - dragStart.x) / px;
+    const dyw = (p.y - dragStart.y) / px;
+    const h = dragOrig.handle;
+    let nx = dragOrig.x, ny = dragOrig.y, nw = dragOrig.w, nh = dragOrig.h;
+    if (h.includes('e')) nw = dragOrig.w + dxw;
+    if (h.includes('w')) { nw = dragOrig.w - dxw; nx = dragOrig.x + dxw; }
+    if (h.includes('s')) nh = dragOrig.h + dyw;
+    if (h.includes('n')) { nh = dragOrig.h - dyw; ny = dragOrig.y + dyw; }
+    if (!e.shiftKey) {
+      nw = Math.max(0.5, Math.round(nw * 2) / 2);
+      nh = Math.max(0.5, Math.round(nh * 2) / 2);
+      nx = Math.round(nx * 2) / 2;
+      ny = Math.round(ny * 2) / 2;
+      // Magnetski snap na zid za rubove koji se vuku
+      if (h.includes('w') && nx < 0.4) { nw += nx; nx = 0; }
+      if (h.includes('n') && ny < 0.4) { nh += ny; ny = 0; }
+      if (h.includes('e') && nx + nw > state.hall.w - 0.4) nw = state.hall.w - nx;
+      if (h.includes('s') && ny + nh > state.hall.h - 0.4) nh = state.hall.h - ny;
+    } else {
+      nw = Math.max(0.5, nw);
+      nh = Math.max(0.5, nh);
+    }
+    s.x = nx; s.y = ny; s.w = nw; s.h = nh;
+    render();
+    return;
+  }
+
+  if (dragMode === 'aisle-move') {
+    const a = state.aisles.find(x => x.id === dragOrig.id);
+    if (!a) return;
+    const { px } = worldOriginPx();
+    const dx = (p.x - dragStart.x) / px;
+    const dy = (p.y - dragStart.y) / px;
+    let nx = dragOrig.x + dx;
+    let ny = dragOrig.y + dy;
+    if (!e.shiftKey) {
+      nx = snapPos(nx, state.hall.w - a.w);
+      ny = snapPos(ny, state.hall.h - a.h);
+    }
+    a.x = Math.max(0, Math.min(state.hall.w - a.w, nx));
+    a.y = Math.max(0, Math.min(state.hall.h - a.h, ny));
+    render();
+    return;
+  }
+
+  if (dragMode === 'aisle-resize') {
+    const a = state.aisles.find(x => x.id === dragOrig.id);
+    if (!a) return;
+    const { px } = worldOriginPx();
+    const dxw = (p.x - dragStart.x) / px;
+    const dyw = (p.y - dragStart.y) / px;
+    const h = dragOrig.handle;
+    let nx = dragOrig.x, ny = dragOrig.y, nw = dragOrig.w, nh = dragOrig.h;
+    if (h.includes('e')) nw = dragOrig.w + dxw;
+    if (h.includes('w')) { nw = dragOrig.w - dxw; nx = dragOrig.x + dxw; }
+    if (h.includes('s')) nh = dragOrig.h + dyw;
+    if (h.includes('n')) { nh = dragOrig.h - dyw; ny = dragOrig.y + dyw; }
+    if (!e.shiftKey) {
+      nw = Math.max(0.5, Math.round(nw * 2) / 2);
+      nh = Math.max(0.5, Math.round(nh * 2) / 2);
+      nx = Math.round(nx * 2) / 2;
+      ny = Math.round(ny * 2) / 2;
+    } else {
+      nw = Math.max(0.5, nw);
+      nh = Math.max(0.5, nh);
+    }
+    a.x = nx; a.y = ny; a.w = nw; a.h = nh;
+    render();
+    return;
+  }
+
+  if (dragMode === 'rotate') {
+    const s = state.stands.find(x => x.id === dragOrig.id);
+    if (!s) return;
+    const { px, ox, oy } = worldOriginPx();
+    const cxPx = ox + dragOrig.cx * px;
+    const cyPx = oy + dragOrig.cy * px;
+    const a = Math.atan2(p.y - cyPx, p.x - cxPx) * 180 / Math.PI + 90;
+    let snap = a;
+    if (e.shiftKey) {
+      snap = Math.round(a / 15) * 15;     // shift = fini snap 15°
+    } else {
+      snap = Math.round(a / 90) * 90;     // default = 90° snap
+    }
+    s.rot = ((snap % 360) + 360) % 360;
+    render();
+    return;
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  if (dragMode === 'draw' && drawingRect && drawingRect.sw > 5 && drawingRect.sh > 5) {
+    const { px } = worldOriginPx();
+    const w1 = s2w(drawingRect.sx, drawingRect.sy);
+    const w2 = s2w(drawingRect.sx + drawingRect.sw, drawingRect.sy + drawingRect.sh);
+    const wm = Math.max(0.5, Math.round((w2.x - w1.x) * 2) / 2);
+    const hm = Math.max(0.5, Math.round((w2.y - w1.y) * 2) / 2);
+    const xm = Math.max(0, Math.round(w1.x * 2) / 2);
+    const ym = Math.max(0, Math.round(w1.y * 2) / 2);
+
+    if (drawingRect.kind === 'aisle') {
+      // Stvori hodnu liniju
+      const aisle = {
+        id: nextId++,
+        x: xm,
+        y: ym,
+        w: Math.min(wm, state.hall.w - xm),
+        h: Math.min(hm, state.hall.h - ym)
+      };
+      state.aisles.push(aisle);
+      state.ui.selectedAisle = aisle.id;
+      state.ui.selected = null;
+      saveState();
+      render();
+      toast(`Hodna linija ${aisle.w}×${aisle.h}m dodata`, 'success');
+    } else {
+      // Stand (postojeća logika)
+      showAddDialog({ w: wm, h: hm, x: xm, y: ym });
+    }
+  }
+  if (dragMode) {
+    canvas.classList.remove('grabbing');
+    if (dragMode !== 'pan') saveState();
+  }
+  dragMode = null;
+  dragStart = null;
+  dragOrig = null;
+  drawingRect = null;
+  render();
+});
+
+// ─── KEYBOARD ─────────────────────────────────────────────
+let spaceDown = false;
+window.addEventListener('keydown', (e) => {
+  // ignore if typing in input
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { spaceDown = true; canvas.classList.add('tool-pan'); e.preventDefault(); return; }
+  if (e.key === 'v' || e.key === 'V') setTool('select');
+  if (e.key === 'd' || e.key === 'D') setTool('draw');
+  if (e.key === 'l' || e.key === 'L') setTool('aisle');
+  if (e.key === 'p' || e.key === 'P') setTool('pan');
+  if (e.key === 'Delete' || e.key === 'Backspace') {
+    if (state.ui.selected) {
+      const s = state.stands.find(x => x.id === state.ui.selected);
+      if (s) {
+        state.stands = state.stands.filter(x => x.id !== s.id);
+        state.ui.selected = null;
+        saveState();
+        render();
+      }
+    } else if (state.ui.selectedAisle) {
+      state.aisles = state.aisles.filter(x => x.id !== state.ui.selectedAisle);
+      state.ui.selectedAisle = null;
+      saveState();
+      render();
+      toast('Hodna linija obrisana');
+    }
+  }
+  if (e.key === 'r' || e.key === 'R') {
+    rotateSelected90();
+  }
+  if (e.key === '+' || e.key === '=') zoom(1.2);
+  if (e.key === '-' || e.key === '_') zoom(1 / 1.2);
+  if (e.key === '0') fitZoom();
+});
+
+window.addEventListener('keyup', (e) => {
+  if (e.key === ' ') {
+    spaceDown = false;
+    canvas.classList.remove('tool-pan');
+  }
+});
+
+// ─── ZOOM ──────────────────────────────────────────────────
+function zoom(factor) {
+  state.view.zoom = Math.max(0.3, Math.min(3, state.view.zoom * factor));
+  render();
+}
+
+function fitZoom() {
+  const margin = 80;
+  const zoomX = (svgWidth - margin * 2) / (state.hall.w * SCALE);
+  const zoomY = (svgHeight - margin * 2) / (state.hall.h * SCALE);
+  state.view.zoom = Math.min(zoomX, zoomY);
+  state.view.panX = 0;
+  state.view.panY = 0;
+  render();
+}
+
+document.getElementById('btn-zoom-in').addEventListener('click', () => zoom(1.2));
+document.getElementById('btn-zoom-out').addEventListener('click', () => zoom(1/1.2));
+document.getElementById('btn-zoom-fit').addEventListener('click', fitZoom);
+
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) {
+    zoom(e.deltaY < 0 ? 1.1 : 1/1.1);
+  } else {
+    state.view.panX -= e.deltaX;
+    state.view.panY -= e.deltaY;
+    render();
+  }
+}, { passive: false });
+
+// ─── SIZE CHIP DRAG ─────────────────────────────────────
+document.querySelectorAll('.size-chip').forEach(c => {
+  c.addEventListener('click', () => {
+    state.ui.pendingSize = { w: parseFloat(c.dataset.w), h: parseFloat(c.dataset.h) };
+    setTool('select');
+    document.querySelectorAll('.size-chip').forEach(x => x.style.borderColor = '');
+    c.style.borderColor = '#C8412B';
+    toast(`Klikni u sali da postaviš ${c.dataset.w}×${c.dataset.h} stand`);
+  });
+});
+
+// ─── ADD STAND ─────────────────────────────────────────────
+function addNewStand(opts) {
+  const s = {
+    id: nextId++,
+    name: opts.name || `Stand ${state.stands.length + 1}`,
+    w: opts.w, h: opts.h,
+    x: opts.x !== undefined ? opts.x : 0,
+    y: opts.y !== undefined ? opts.y : 0,
+    rot: 0,
+    tag: opts.tag || ''
+  };
+  state.stands.push(s);
+  state.ui.selected = s.id;
+  saveState();
+  render();
+}
+
+// ─── DIALOG: ADD STAND ─────────────────────────────────────
+function showAddDialog(opts = {}) {
+  const back = document.createElement('div');
+  back.className = 'dialog-back';
+  back.innerHTML = `
+    <div class="dialog">
+      <div class="dialog-head">
+        <div class="dialog-title">Novi stand</div>
+      </div>
+      <div class="dialog-body">
+        <input id="d-name" placeholder="Naziv kompanije / standa" value="Stand ${state.stands.length + 1}">
+        <div class="dialog-row">
+          <input id="d-w" type="number" step="0.5" placeholder="Širina (m)" value="${opts.w || 3}">
+          <input id="d-h" type="number" step="0.5" placeholder="Dubina (m)" value="${opts.h || 2}">
+        </div>
+        <select id="d-tag">
+          <option value="">— bez oznake —</option>
+          <option value="Premium">Premium</option>
+          <option value="Large">Large</option>
+          <option value="Sponzor-Bina">Sponzor / Bina</option>
+          <option value="Ministarstvo">Ministarstvo</option>
+          <option value="Godišnja">Godišnja</option>
+          <option value="Kafić">Kafić</option>
+          <option value="TBC">TBC</option>
+        </select>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-light" id="d-cancel">Otkaži</button>
+        <button class="btn btn-accent" id="d-ok">Dodaj</button>
+      </div>
+    </div>`;
+  document.body.appendChild(back);
+  back.querySelector('#d-name').focus();
+  back.querySelector('#d-cancel').addEventListener('click', () => back.remove());
+  back.querySelector('#d-ok').addEventListener('click', () => {
+    const name = back.querySelector('#d-name').value.trim() || `Stand ${state.stands.length + 1}`;
+    const w = parseFloat(back.querySelector('#d-w').value) || 2;
+    const h = parseFloat(back.querySelector('#d-h').value) || 2;
+    const tag = back.querySelector('#d-tag').value;
+    addNewStand({ name, w, h, x: opts.x, y: opts.y, tag });
+    back.remove();
+  });
+  back.addEventListener('click', (e) => { if (e.target === back) back.remove(); });
+}
+
+document.getElementById('btn-add-company').addEventListener('click', () => {
+  showAddDialog({ x: state.hall.w / 2 - 1, y: state.hall.h / 2 - 1 });
+});
+
+// ─── SEARCH ─────────────────────────────────────────────
+document.getElementById('search').addEventListener('input', updateCompanyList);
+
+// ─── TOGGLES ────────────────────────────────────────────
+document.getElementById('btn-toggle-grid').addEventListener('click', () => {
+  state.flags.grid = !state.flags.grid;
+  saveState();
+  render();
+});
+document.getElementById('btn-toggle-labels').addEventListener('click', () => {
+  state.flags.labels = !state.flags.labels;
+  saveState();
+  render();
+});
+document.getElementById('btn-toggle-numbers').addEventListener('click', () => {
+  state.flags.numbers = !state.flags.numbers;
+  saveState();
+  render();
+});
+
+// ─── AUTO-ARRANGE ──────────────────────────────────────────
+function autoArrange() {
+  const allItems = [
+    ...state.stands.map(s => ({ id: s.id, name: s.name, w: s.w, h: s.h, tag: s.tag })),
+    ...state.pending
+  ];
+  state.stands = [];
+  state.pending = [];
+
+  const hallW = state.hall.w;
+  const hallH = state.hall.h;
+  const M = 1;
+  const A = 1.2;
+  const W = 0.1;
+  const g = 0.1;
+
+  // ── BINA na centru gore + auditorij polukrug ispod ──
+  state.bina = { x: (hallW - 10) / 2, y: M, w: 10, h: 10 };
+  const binaX = state.bina.x;
+  const binaY = state.bina.y;
+  const audCY = binaY + 10 + STAIRS_DEPTH;
+  const audR = AUDIENCE_R_MAX;
+  // Resetuj auditorij da prati novu poziciju bine
+  state.audience = {
+    cx: state.bina.x + state.bina.w / 2,
+    cy: audCY,
+    rot: 0,
+    rMax: AUDIENCE_R_MAX
+  };
+
+  const placed = [];
+  let pool = [...allItems];
+  const take = (s) => { const i = pool.indexOf(s); if (i >= 0) pool.splice(i, 1); };
+
+  // ── ZONA 1: FLANKS (gornji-lijevi i gornji-desni od BINE) ──
+  // Sponzori + Premium standovi flanking bine
+  function packFlank(fx, fy, fw, fh, items) {
+    items.sort((a, b) => b.h - a.h || b.w - a.w);
+    let cx = 0, cy = 0, rowH = 0;
+    const out = [];
+    for (const s of items) {
+      if (cx + s.w > fw) { cx = 0; cy += rowH + 0.4; rowH = 0; }
+      if (cy + s.h > fh) continue;
+      placed.push({ ...s, x: fx + cx, y: fy + cy, rot: 0 });
+      out.push(s);
+      cx += s.w + g;
+      rowH = Math.max(rowH, s.h);
+    }
+    out.forEach(take);
+  }
+
+  // Skupi flank kandidate i raspodijeli left/right (po površini, balansirano)
+  const flankCandidates = [
+    ...pool.filter(s => s.tag === 'Sponzor-Bina'),
+    ...pool.filter(s => s.tag === 'Premium').sort((a, b) => b.w * b.h - a.w * a.h)
+  ];
+  const flankL = [], flankR = [];
+  let lA = 0, rA = 0;
+  for (const s of flankCandidates) {
+    if (lA <= rA) { flankL.push(s); lA += s.w * s.h; }
+    else { flankR.push(s); rA += s.w * s.h; }
+  }
+  const flankWidth = binaX - M;
+  packFlank(M, M, flankWidth, 10, flankL);
+  packFlank(binaX + 10 + M, M, flankWidth, 10, flankR);
+
+  // ── ZONA 2: SIDE STRIPS (pored polukruga stolica) ──
+  // Manji standovi se mogu staviti lijevo i desno od audijencija polukruga
+  const sideLeftW = (binaX + 5 - audR) - M;
+  const sideRightW = (hallW - M) - (binaX + 5 + audR);
+  const sideStartY = binaY + 10 + STAIRS_DEPTH;
+  const sideEndY = audCY + audR;
+  const sideH = sideEndY - sideStartY;
+
+  function packSide(sx, sy, sw, sh) {
+    if (sw < 3 || sh < 3) return;
+    const candidates = pool.filter(s => s.w <= sw && s.h <= sh && !s.tag);
+    candidates.sort((a, b) => b.h - a.h || b.w - a.w);
+    let cx = 0, cy = 0, rowH = 0;
+    const out = [];
+    for (const s of candidates) {
+      if (cx + s.w > sw) { cx = 0; cy += rowH + 0.4; rowH = 0; }
+      if (cy + s.h > sh) continue;
+      placed.push({ ...s, x: sx + cx, y: sy + cy, rot: 0 });
+      out.push(s);
+      cx += s.w + g;
+      rowH = Math.max(rowH, s.h);
+    }
+    out.forEach(take);
+  }
+  packSide(M, sideStartY, sideLeftW, sideH);
+  packSide(binaX + 10 + audR, sideStartY, sideRightW, sideH);
+
+  // ── ZONA 3: GLAVNO POLJE (ispod polukruga) ──
+  const mainX = M;
+  const mainW = hallW - 2 * M;
+  const mainYStart = Math.max(sideEndY + A, 18);
+  const mainYEnd = hallH - M;
+  let bandY = mainYStart;
+
+  // 3a: Veliki standovi (Large + Kafić) — jedinstven red, single-row (bez back-to-back)
+  const largeItems = pool.filter(s => s.tag === 'Large' || s.tag === 'Kafić');
+  largeItems.sort((a, b) => b.h - a.h || b.w - a.w);
+  let rowX = mainX, rowH = 0;
+  const lb = [];
+  for (const s of largeItems) {
+    if (rowX + s.w > mainX + mainW) {
+      rowX = mainX;
+      bandY += rowH + 0.5;
+      rowH = 0;
+    }
+    if (bandY + s.h > mainYEnd) break;
+    placed.push({ ...s, x: rowX, y: bandY, rot: 0 });
+    lb.push(s);
+    rowX += s.w + g;
+    rowH = Math.max(rowH, s.h);
+  }
+  lb.forEach(take);
+  if (lb.length) bandY += rowH + A;
+
+  // 3b: Ostali standovi u back-to-back band-ovima sa cascading fallback-om
+  while (pool.length > 0) {
+    let placedAny = false;
+    const depths = [...new Set(pool.map(s => s.h))].sort((a, b) => b - a);
+
+    for (const td of depths) {
+      // Top row: target depth prvo, pa kraći standovi
+      const topItems = [];
+      let tx = mainX;
+      for (const s of pool) {
+        if (topItems.includes(s)) continue;
+        if (s.h === td && tx + s.w <= mainX + mainW) {
+          topItems.push(s);
+          tx += s.w + g;
+        }
+      }
+      for (const s of pool) {
+        if (topItems.includes(s)) continue;
+        if (s.h < td && tx + s.w <= mainX + mainW) {
+          topItems.push(s);
+          tx += s.w + g;
+        }
+      }
+      if (!topItems.length) continue;
+
+      const tmH = Math.max(...topItems.map(s => s.h));
+      if (bandY + tmH > mainYEnd) continue; // probaj manju dubinu
+
+      topItems.forEach(take);
+
+      // Bot row pokušaj (ako stane back-to-back band)
+      const botItems = [];
+      let bx = mainX;
+      for (const s of pool) {
+        if (botItems.includes(s)) continue;
+        if (s.h === td && bx + s.w <= mainX + mainW) {
+          botItems.push(s);
+          bx += s.w + g;
+        }
+      }
+      for (const s of pool) {
+        if (botItems.includes(s)) continue;
+        if (s.h < td && bx + s.w <= mainX + mainW) {
+          botItems.push(s);
+          bx += s.w + g;
+        }
+      }
+      const bmH = botItems.length ? Math.max(...botItems.map(s => s.h)) : 0;
+      const fullH = botItems.length ? (tmH + W + bmH) : tmH;
+
+      // Postavi top
+      let x = mainX;
+      for (const s of topItems) {
+        placed.push({ ...s, x, y: bandY, rot: 0 });
+        x += s.w + g;
+      }
+
+      if (botItems.length && bandY + fullH <= mainYEnd) {
+        botItems.forEach(take);
+        x = mainX;
+        for (const s of botItems) {
+          placed.push({ ...s, x, y: bandY + fullH - s.h, rot: 0 });
+          x += s.w + g;
+        }
+        bandY += fullH + A;
+      } else {
+        bandY += tmH + A;
+      }
+      placedAny = true;
+      break;
+    }
+    if (!placedAny) break;
+  }
+
+  // ── Ostalo → pending ──
+  state.pending = pool.map(s => ({ id: s.id, name: s.name, w: s.w, h: s.h, tag: s.tag }));
+  state.stands = placed;
+  state.ui.selected = null;
+  saveState();
+  render();
+
+  if (state.pending.length) {
+    toast(`Postavljeno ${placed.length}/${allItems.length} · ${state.pending.length} u listi za ručno`, 'error');
+  } else {
+    toast(`✓ Svih ${placed.length} standova raspoređeno`, 'success');
+  }
+}
+
+document.getElementById('btn-arrange').addEventListener('click', () => {
+  if (confirm('Auto-raspored će ponovo poslagati SVE standove. Nastaviti?')) {
+    autoArrange();
+  }
+});
+
+// ─── RESET ─────────────────────────────────────────────────
+document.getElementById('btn-reset').addEventListener('click', () => {
+  const msg = 'Reset će vratiti sve standove u listu (nepostavljeni). Šta želiš da uradiš sa hodnim linijama?\n\n• OK = obriši sve i hodne linije\n• Cancel = zadrži hodne linije';
+  const wipeAll = confirm(msg);
+  state.pending = [
+    ...state.stands.map(s => ({ id: s.id, name: s.name, w: s.w, h: s.h, tag: s.tag })),
+    ...state.pending
+  ];
+  state.stands = [];
+  if (wipeAll) state.aisles = [];
+  state.ui.selected = null;
+  state.ui.selectedAisle = null;
+  state.bina = { ...BINA };
+  saveState();
+  render();
+  toast('Reset urađen');
+});
+
+// ─── EXPORT JSON ───────────────────────────────────────────
+document.getElementById('btn-export-json').addEventListener('click', () => {
+  const data = {
+    hall: state.hall,
+    bina: state.bina,
+    stands: state.stands,
+    pending: state.pending,
+    aisles: state.aisles,
+    exported: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `women100-floorplan-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('JSON snimljen', 'success');
+});
+
+// ─── EXPORT PNG ────────────────────────────────────────────
+document.getElementById('btn-export-png').addEventListener('click', () => {
+  const serializer = new XMLSerializer();
+  const svgStr = serializer.serializeToString(canvas);
+  const svgBlob = new Blob([svgStr], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(svgBlob);
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = svgWidth * 2;
+    c.height = svgHeight * 2;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#F6F2EA';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `women100-floorplan-${new Date().toISOString().slice(0,10)}.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('PNG snimljen', 'success');
+    }, 'image/png');
+  };
+  img.src = url;
+});
+
+// ─── STARTUP ──────────────────────────────────────────────
+(async function init() {
+  resizeCanvas();
+  initBackend();
+  await loadState();
+  fitZoom();
+  render();
+})();
+</script>
+</body>
+</html>
