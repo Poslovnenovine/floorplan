@@ -774,6 +774,7 @@ aside {
   <div class="head-actions">
     <span id="status" class="status">●  povezano</span>
     <button class="btn btn-ghost" id="btn-rotate-sel" style="display:none" title="Rotiraj odabrani stand 90° (R)">↻ Rotiraj 90°</button>
+    <button class="btn btn-ghost" id="btn-toggle-names" title="Sakrij/Prikaži sve nazive brendova">Sakrij nazive</button>
     <button class="btn btn-ghost" id="btn-reset">Reset</button>
     <button class="btn btn-ghost" id="btn-export-json">JSON</button>
     <button class="btn btn-ghost" id="btn-export-png">PNG</button>
@@ -910,7 +911,10 @@ aside {
     <div class="company-list" id="company-list"></div>
 
     <div class="props" id="props-panel">
-      <div class="props-name" id="props-name">—</div>
+      <div class="props-field full" style="margin-bottom: 12px;">
+        <label style="font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; margin-bottom: 3px;">Naziv standa</label>
+        <input type="text" id="props-name" placeholder="Upiši ime brenda…" style="font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; padding: 6px 8px; background: rgba(246,242,234,0.06); border: 1px solid rgba(246,242,234,0.14); border-radius: 3px; color: var(--paper); width: 100%;">
+      </div>
       <div class="props-grid">
         <div class="props-field">
           <label>X (m)</label>
@@ -931,6 +935,18 @@ aside {
         <div class="props-field full">
           <label>Rotacija</label>
           <input type="number" id="prop-rot" step="15">
+        </div>
+        <div class="props-field full" style="border-top: 1px solid rgba(246,242,234,0.12); padding-top: 8px; margin-top: 4px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+            <input type="checkbox" id="prop-reserved" style="width: 14px; height: 14px; cursor: pointer; accent-color: #D32F2F;">
+            <span style="font-size: 11px; color: #FF8B7A; font-weight: 600;">REZERVISANO (crveno)</span>
+          </label>
+        </div>
+        <div class="props-field full">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+            <input type="checkbox" id="prop-hide-name" style="width: 14px; height: 14px; cursor: pointer;">
+            <span style="font-size: 11px;">Sakrij naziv brenda</span>
+          </label>
         </div>
       </div>
       <div class="props-actions">
@@ -1067,6 +1083,7 @@ const NS = 'http://www.w3.org/2000/svg';
 
 // ─── COLOR FOR STAND ─────────────────────────────────────
 function colorForStand(s) {
+  if (s.reserved) return '#D32F2F';  // REZERVISANO = jarko crveno
   if (s.tag && s.tag.toLowerCase().includes('sponzor')) return '#C8412B';
   if (s.tag === 'Premium') return '#B8924A';
   if (s.tag === 'Large') return '#A24162';
@@ -1786,25 +1803,64 @@ function render() {
       }, (idx + 1).toString()));
     }
 
+    // REZ badge (rezervisano)
+    if (s.reserved) {
+      const rezBadgeW = 30;
+      const rezBadgeH = 14;
+      sg.appendChild(el('rect', {
+        x: sp.x + sw - rezBadgeW - 4, y: sp.y + 4,
+        width: rezBadgeW, height: rezBadgeH,
+        rx: 2,
+        fill: '#FFF3F3',
+        stroke: '#FFFFFF', 'stroke-width': 1,
+        'pointer-events': 'none'
+      }));
+      sg.appendChild(el('text', {
+        x: sp.x + sw - rezBadgeW / 2 - 4, y: sp.y + 4 + rezBadgeH * 0.72,
+        'font-family': 'JetBrains Mono', 'font-size': 9,
+        fill: '#D32F2F', 'text-anchor': 'middle',
+        'font-weight': 800,
+        'letter-spacing': '0.1em',
+        'pointer-events': 'none'
+      }, 'REZ'));
+    }
+
     // label
     if (state.flags.labels) {
       const minDim = Math.min(sw, sh);
       const fontSize = Math.max(8, Math.min(12, minDim / 7));
-      const nameText = s.name.length > 26 ? s.name.slice(0, 24) + '…' : s.name;
+      const hasVisibleName = !s.hideName && s.name && s.name.trim() !== '';
+      
+      // Naziv brenda (ako postoji i nije sakriven)
+      if (hasVisibleName) {
+        const nameText = s.name.length > 26 ? s.name.slice(0, 24) + '…' : s.name;
+        sg.appendChild(el('text', {
+          x: sp.x + sw / 2, y: sp.y + sh / 2 + 1,
+          'font-family': 'Manrope', 'font-size': fontSize,
+          fill: 'rgba(246,242,234,0.96)', 'text-anchor': 'middle',
+          'font-weight': 600,
+          'pointer-events': 'none'
+        }, nameText));
+      }
+      
+      // Dimenzije — VEĆE i centrirano kad nema naziva (blank), inače sitnije ispod imena
+      const dimsBig = !hasVisibleName;
+      const dimsSize = dimsBig ? Math.max(11, Math.min(18, minDim / 4.5)) : fontSize * 0.78;
+      const dimsY = dimsBig 
+        ? sp.y + sh / 2 + dimsSize * 0.35
+        : sp.y + sh / 2 + fontSize + 4;
+      const dimsText = dimsBig
+        ? `${s.w} × ${s.h} m · ${s.w * s.h}m²`
+        : `${s.w}×${s.h} · ${s.w * s.h}m²`;
       sg.appendChild(el('text', {
-        x: sp.x + sw / 2, y: sp.y + sh / 2 + 1,
-        'font-family': 'Manrope', 'font-size': fontSize,
-        fill: 'rgba(246,242,234,0.96)', 'text-anchor': 'middle',
-        'font-weight': 600,
+        x: sp.x + sw / 2, y: dimsY,
+        'font-family': 'JetBrains Mono', 'font-size': dimsSize,
+        fill: dimsBig ? 'rgba(246,242,234,0.92)' : 'rgba(246,242,234,0.65)',
+        'text-anchor': 'middle',
+        'font-weight': dimsBig ? 600 : 500,
+        'letter-spacing': dimsBig ? '0.04em' : '0',
         'pointer-events': 'none'
-      }, nameText));
-      sg.appendChild(el('text', {
-        x: sp.x + sw / 2, y: sp.y + sh / 2 + fontSize + 4,
-        'font-family': 'JetBrains Mono', 'font-size': fontSize * 0.78,
-        fill: 'rgba(246,242,234,0.65)', 'text-anchor': 'middle',
-        'font-weight': 500,
-        'pointer-events': 'none'
-      }, `${s.w}×${s.h} · ${s.w * s.h}m²`));
+      }, dimsText));
     }
 
     // selection handles
@@ -1998,13 +2054,34 @@ function updatePropsPanel() {
   }
   panel.classList.add('visible');
   if (rotBtn) rotBtn.style.display = 'inline-block';
-  document.getElementById('props-name').textContent = s.name;
+  document.getElementById('props-name').value = s.name;
   document.getElementById('prop-x').value = Math.round(s.x * 10) / 10;
   document.getElementById('prop-y').value = Math.round(s.y * 10) / 10;
   document.getElementById('prop-w').value = s.w;
   document.getElementById('prop-h').value = s.h;
   document.getElementById('prop-rot').value = s.rot || 0;
+  document.getElementById('prop-hide-name').checked = !!s.hideName;
+  document.getElementById('prop-reserved').checked = !!s.reserved;
 }
+
+// Editabilan naziv standa
+document.getElementById('props-name').addEventListener('input', (e) => {
+  const s = state.stands.find(x => x.id === state.ui.selected);
+  if (!s) return;
+  s.name = e.target.value;
+  saveState();
+  render();
+});
+
+// Rezervisano checkbox → mijenja boju u crveno
+document.getElementById('prop-reserved').addEventListener('change', (e) => {
+  const s = state.stands.find(x => x.id === state.ui.selected);
+  if (!s) return;
+  s.reserved = e.target.checked;
+  saveState();
+  render();
+  toast(e.target.checked ? `"${s.name}" označen kao REZERVISAN` : `"${s.name}" oslobođen`, 'success');
+});
 
 ['prop-x', 'prop-y', 'prop-w', 'prop-h', 'prop-rot'].forEach(id => {
   document.getElementById(id).addEventListener('change', () => {
@@ -2042,6 +2119,27 @@ document.getElementById('prop-rotate90').addEventListener('click', () => {
 
 document.getElementById('btn-rotate-sel').addEventListener('click', () => {
   if (rotateSelected90()) toast(`Rotirano 90°`, 'success');
+});
+
+// Per-stand hide-name checkbox
+document.getElementById('prop-hide-name').addEventListener('change', (e) => {
+  const s = state.stands.find(x => x.id === state.ui.selected);
+  if (!s) return;
+  s.hideName = e.target.checked;
+  saveState();
+  render();
+});
+
+// Globalno: sakrij/prikaži sve nazive (zadržava dimenzije)
+document.getElementById('btn-toggle-names').addEventListener('click', () => {
+  // Provjeri trenutno stanje: ako >50% standova ima sakriven naziv → prikaži sve, inače sakrij sve
+  const hiddenCount = state.stands.filter(s => s.hideName).length;
+  const shouldHide = hiddenCount < state.stands.length / 2;
+  state.stands.forEach(s => { s.hideName = shouldHide; });
+  document.getElementById('btn-toggle-names').textContent = shouldHide ? 'Prikaži nazive' : 'Sakrij nazive';
+  saveState();
+  render();
+  toast(shouldHide ? 'Svi nazivi sakriveni' : 'Svi nazivi prikazani', 'success');
 });
 
 document.getElementById('prop-unplace').addEventListener('click', () => {
@@ -2696,190 +2794,208 @@ function autoArrange() {
 
   const hallW = state.hall.w;
   const hallH = state.hall.h;
-  const M = 1;
-  const A = 1.2;
-  const W = 0.1;
-  const g = 0.1;
+  const G = 0.15;
 
-  // ── BINA na centru gore + auditorij polukrug ispod ──
-  state.bina = { x: (hallW - 10) / 2, y: M, w: 10, h: 10 };
-  const binaX = state.bina.x;
-  const binaY = state.bina.y;
-  const audCY = binaY + 10 + STAIRS_DEPTH;
-  const audR = AUDIENCE_R_MAX;
-  // Resetuj auditorij da prati novu poziciju bine
+  // ─── BINA TOP-LEFT (0,0) 10×10 ─────────────────────────
+  state.bina = { x: 0, y: 0, w: 10, h: 10 };
+
+  // ─── AUDITORIJ SE od BINE, otvoren prema BINI (NW) ────
   state.audience = {
-    cx: state.bina.x + state.bina.w / 2,
-    cy: audCY,
-    rot: 0,
+    cx: 10.5,
+    cy: 10.5,
+    rot: 45,
     rMax: AUDIENCE_R_MAX
   };
 
   const placed = [];
   let pool = [...allItems];
-  const take = (s) => { const i = pool.indexOf(s); if (i >= 0) pool.splice(i, 1); };
+  const take = (s) => {
+    const i = pool.indexOf(s);
+    if (i >= 0) pool.splice(i, 1);
+  };
+  const findByName = (frag) => {
+    const f = frag.toLowerCase();
+    return pool.find(s => s.name && s.name.toLowerCase().includes(f));
+  };
+  const place = (s, x, y) => {
+    placed.push({ ...s, x, y, rot: 0 });
+    take(s);
+  };
+  // Helper: rotate item dimensions if needed
+  const ensureWide = (s) => { if (s.w < s.h) [s.w, s.h] = [s.h, s.w]; };
+  const ensureTall = (s) => { if (s.w > s.h) [s.w, s.h] = [s.h, s.w]; };
+  const overlaps = (x, y, w, h) => {
+    // BINA zone protected
+    if (x < 10.3 && y < 10.3) return true;
+    // Audience zone (approx)
+    const dx = x + w/2 - 10.5, dy = y + h/2 - 10.5;
+    if (dx*dx + dy*dy < 8*8 && (dx > 0 || dy > 0)) return true;
+    // Other placed
+    return placed.some(p => x < p.x + p.w + 0.05 && x + w + 0.05 > p.x && y < p.y + p.h + 0.05 && y + h + 0.05 > p.y);
+  };
 
-  // ── ZONA 1: FLANKS (gornji-lijevi i gornji-desni od BINE) ──
-  // Sponzori + Premium standovi flanking bine
-  function packFlank(fx, fy, fw, fh, items) {
-    items.sort((a, b) => b.h - a.h || b.w - a.w);
-    let cx = 0, cy = 0, rowH = 0;
-    const out = [];
-    for (const s of items) {
-      if (cx + s.w > fw) { cx = 0; cy += rowH + 0.4; rowH = 0; }
-      if (cy + s.h > fh) continue;
-      placed.push({ ...s, x: fx + cx, y: fy + cy, rot: 0 });
-      out.push(s);
-      cx += s.w + g;
-      rowH = Math.max(rowH, s.h);
+  // ─── ZONA 1: TOP WALL ROW (desno od BINE) ───────────
+  // 2×2 standovi uz gornji zid, od x=11 do hallW
+  const topY = 0;
+  let tx = 11;
+  const smallSquares = pool.filter(s => s.w === 2 && s.h === 2);
+  for (const s of smallSquares) {
+    if (tx + s.w > hallW - 0.1) break;
+    place(s, tx, topY);
+    tx += s.w + G;
+  }
+
+  // ─── ZONA 2: RIGHT WALL COLUMN ──────────────────────
+  // 2×2 standovi uz desni zid, vertikalno
+  const rightX = hallW - 2;
+  let ry = 3;
+  const rightEndY = hallH - 3.5;
+  while (ry + 2 <= rightEndY) {
+    const s = pool.find(x => x.w === 2 && x.h === 2);
+    if (!s) break;
+    place(s, rightX, ry);
+    ry += s.h + G;
+  }
+  // Ako ostane prostora, koristi 2×3 standove vertikalne
+  while (ry + 3 <= rightEndY) {
+    const s = pool.find(x => (x.w === 2 && x.h === 3) || (x.w === 3 && x.h === 2));
+    if (!s) break;
+    ensureTall(s);
+    place(s, rightX, ry);
+    ry += s.h + G;
+  }
+
+  // ─── ZONA 3: LEFT PREMIUM (rotirano vertikalno) ─────
+  // Casa di Campara (7×4 → 4×7), Mango (6×4 → 4×6) na lijevoj strani
+  const casa = findByName('Casa di Campara');
+  if (casa) {
+    ensureTall(casa);
+    place(casa, 0, 17);
+  }
+  const mango = findByName('Mango');
+  if (mango) {
+    ensureTall(mango);
+    place(mango, 4.5, 17);
+  }
+
+  // Sponzor-Bina i Premium grupa (IQOS, Jameson, Coca Cola, BH Tel, Adriatic, Aerodrom)
+  // Smjesti ih u vertikalnu stripu x=9 to 11.5
+  const premiumGroup = [
+    findByName('IQOS'),
+    findByName('Jameson'),
+    findByName('Coca Cola'),
+  ].filter(Boolean);
+  let pgY = 17;
+  for (const s of premiumGroup) {
+    if (pgY + s.h > 25) break;
+    place(s, 9, pgY);
+    pgY += s.h + G;
+  }
+
+  // ─── ZONA 4: BOTTOM-LEFT LARGE CLUSTER ──────────────
+  // Turistička Zajednica KS + WomanCom, ispod njih Mozaik + F787
+  const tzks = findByName('Turistička');
+  const womancom = findByName('WomanCom');
+  let blRow1Y = 27;
+  if (tzks) {
+    ensureWide(tzks);  // 6×5 → ostaje 6×5 (već je šire)
+    place(tzks, 0, blRow1Y);
+  }
+  if (womancom) {
+    place(womancom, (tzks ? tzks.w : 0) + G, blRow1Y);
+  }
+
+  const mozaik = findByName('Mozaik');
+  const f787 = findByName('787');
+  let blRow2Y = blRow1Y + 6 + G;
+  if (mozaik) {
+    place(mozaik, 0, blRow2Y);
+  }
+  if (f787) {
+    place(f787, (mozaik ? mozaik.w : 0) + G, blRow2Y);
+  }
+
+  // ─── ZONA 5: UN WOMEN GORAŽDE (center-right) ────────
+  const unwomen = findByName('UN WOMEN');
+  if (unwomen) {
+    place(unwomen, 22, 18);
+  }
+
+  // ─── ZONA 6: MAX AUTO (isolated center) ─────────────
+  const maxauto = findByName('MAX Auto');
+  if (maxauto) {
+    place(maxauto, 12, 28);
+  }
+
+  // ─── ZONA 7: X RENTAL + SWEET (bottom-right corner) ──
+  const xrental = findByName('X rental');
+  if (xrental) {
+    place(xrental, 26, hallH - 4.5);
+  }
+
+  // ─── ZONA 8: BOTTOM EDGE ROW (uz donji zid) ─────────
+  // Bottom band: pickup standove srednje veličine
+  let bottomX = 12;
+  const bottomY = hallH - 3;
+  const bottomEndX = 25;
+  // 3×3 i 3×2 standovi
+  for (const s of [...pool].filter(x => (x.w === 3 || x.w === 4) && (x.h === 2 || x.h === 3))) {
+    if (bottomX + s.w > bottomEndX) break;
+    if (overlaps(bottomX, bottomY, s.w, s.h)) {
+      bottomX += s.w + G;
+      continue;
     }
-    out.forEach(take);
+    place(s, bottomX, bottomY);
+    bottomX += s.w + G;
   }
 
-  // Skupi flank kandidate i raspodijeli left/right (po površini, balansirano)
-  const flankCandidates = [
-    ...pool.filter(s => s.tag === 'Sponzor-Bina'),
-    ...pool.filter(s => s.tag === 'Premium').sort((a, b) => b.w * b.h - a.w * a.h)
-  ];
-  const flankL = [], flankR = [];
-  let lA = 0, rA = 0;
-  for (const s of flankCandidates) {
-    if (lA <= rA) { flankL.push(s); lA += s.w * s.h; }
-    else { flankR.push(s); rA += s.w * s.h; }
-  }
-  const flankWidth = binaX - M;
-  packFlank(M, M, flankWidth, 10, flankL);
-  packFlank(binaX + 10 + M, M, flankWidth, 10, flankR);
+  // ─── ZONA 9: CENTER MAIN GRID (sve ostalo) ──────────
+  // Pack remaining stands using FFDH in main area
+  pool.sort((a, b) => (b.h * b.w) - (a.h * a.w));  // largest first by area
+  const mainX = 12;
+  const mainY = 3;
+  const mainEndX = hallW - 2.5;  // before right wall
+  const mainEndY = hallH - 3.5;  // before bottom wall
 
-  // ── ZONA 2: SIDE STRIPS (pored polukruga stolica) ──
-  // Manji standovi se mogu staviti lijevo i desno od audijencija polukruga
-  const sideLeftW = (binaX + 5 - audR) - M;
-  const sideRightW = (hallW - M) - (binaX + 5 + audR);
-  const sideStartY = binaY + 10 + STAIRS_DEPTH;
-  const sideEndY = audCY + audR;
-  const sideH = sideEndY - sideStartY;
-
-  function packSide(sx, sy, sw, sh) {
-    if (sw < 3 || sh < 3) return;
-    const candidates = pool.filter(s => s.w <= sw && s.h <= sh && !s.tag);
-    candidates.sort((a, b) => b.h - a.h || b.w - a.w);
-    let cx = 0, cy = 0, rowH = 0;
-    const out = [];
-    for (const s of candidates) {
-      if (cx + s.w > sw) { cx = 0; cy += rowH + 0.4; rowH = 0; }
-      if (cy + s.h > sh) continue;
-      placed.push({ ...s, x: sx + cx, y: sy + cy, rot: 0 });
-      out.push(s);
-      cx += s.w + g;
-      rowH = Math.max(rowH, s.h);
+  // Simple grid scan placement
+  for (const s of [...pool]) {
+    let placedNow = false;
+    for (let cy = mainY; cy + s.h <= mainEndY && !placedNow; cy += 0.5) {
+      for (let cx = mainX; cx + s.w <= mainEndX; cx += 0.5) {
+        if (!overlaps(cx, cy, s.w, s.h)) {
+          place(s, Math.round(cx * 2) / 2, Math.round(cy * 2) / 2);
+          placedNow = true;
+          break;
+        }
+      }
     }
-    out.forEach(take);
-  }
-  packSide(M, sideStartY, sideLeftW, sideH);
-  packSide(binaX + 10 + audR, sideStartY, sideRightW, sideH);
-
-  // ── ZONA 3: GLAVNO POLJE (ispod polukruga) ──
-  const mainX = M;
-  const mainW = hallW - 2 * M;
-  const mainYStart = Math.max(sideEndY + A, 18);
-  const mainYEnd = hallH - M;
-  let bandY = mainYStart;
-
-  // 3a: Veliki standovi (Large + Kafić) — jedinstven red, single-row (bez back-to-back)
-  const largeItems = pool.filter(s => s.tag === 'Large' || s.tag === 'Kafić');
-  largeItems.sort((a, b) => b.h - a.h || b.w - a.w);
-  let rowX = mainX, rowH = 0;
-  const lb = [];
-  for (const s of largeItems) {
-    if (rowX + s.w > mainX + mainW) {
-      rowX = mainX;
-      bandY += rowH + 0.5;
-      rowH = 0;
-    }
-    if (bandY + s.h > mainYEnd) break;
-    placed.push({ ...s, x: rowX, y: bandY, rot: 0 });
-    lb.push(s);
-    rowX += s.w + g;
-    rowH = Math.max(rowH, s.h);
-  }
-  lb.forEach(take);
-  if (lb.length) bandY += rowH + A;
-
-  // 3b: Ostali standovi u back-to-back band-ovima sa cascading fallback-om
-  while (pool.length > 0) {
-    let placedAny = false;
-    const depths = [...new Set(pool.map(s => s.h))].sort((a, b) => b - a);
-
-    for (const td of depths) {
-      // Top row: target depth prvo, pa kraći standovi
-      const topItems = [];
-      let tx = mainX;
-      for (const s of pool) {
-        if (topItems.includes(s)) continue;
-        if (s.h === td && tx + s.w <= mainX + mainW) {
-          topItems.push(s);
-          tx += s.w + g;
-        }
-      }
-      for (const s of pool) {
-        if (topItems.includes(s)) continue;
-        if (s.h < td && tx + s.w <= mainX + mainW) {
-          topItems.push(s);
-          tx += s.w + g;
-        }
-      }
-      if (!topItems.length) continue;
-
-      const tmH = Math.max(...topItems.map(s => s.h));
-      if (bandY + tmH > mainYEnd) continue; // probaj manju dubinu
-
-      topItems.forEach(take);
-
-      // Bot row pokušaj (ako stane back-to-back band)
-      const botItems = [];
-      let bx = mainX;
-      for (const s of pool) {
-        if (botItems.includes(s)) continue;
-        if (s.h === td && bx + s.w <= mainX + mainW) {
-          botItems.push(s);
-          bx += s.w + g;
-        }
-      }
-      for (const s of pool) {
-        if (botItems.includes(s)) continue;
-        if (s.h < td && bx + s.w <= mainX + mainW) {
-          botItems.push(s);
-          bx += s.w + g;
-        }
-      }
-      const bmH = botItems.length ? Math.max(...botItems.map(s => s.h)) : 0;
-      const fullH = botItems.length ? (tmH + W + bmH) : tmH;
-
-      // Postavi top
-      let x = mainX;
-      for (const s of topItems) {
-        placed.push({ ...s, x, y: bandY, rot: 0 });
-        x += s.w + g;
-      }
-
-      if (botItems.length && bandY + fullH <= mainYEnd) {
-        botItems.forEach(take);
-        x = mainX;
-        for (const s of botItems) {
-          placed.push({ ...s, x, y: bandY + fullH - s.h, rot: 0 });
-          x += s.w + g;
-        }
-        bandY += fullH + A;
-      } else {
-        bandY += tmH + A;
-      }
-      placedAny = true;
-      break;
-    }
-    if (!placedAny) break;
   }
 
-  // ── Ostalo → pending ──
+  // ─── MEDIAWALL-OVI: 2 horizontalne duge tanke linije u sredini ─
+  // Dodaju se kao stand-ovi (ako još ne postoje)
+  const hasMW1 = placed.some(s => s.name === 'mediawall') || pool.some(s => s.name === 'mediawall');
+  const hasMW2 = placed.some(s => s.name === 'mediawall2') || pool.some(s => s.name === 'mediawall2');
+  if (!hasMW1) {
+    placed.push({
+      id: nextId++,
+      name: 'mediawall',
+      w: 9, h: 0.3,
+      x: 12, y: 26.5,
+      rot: 0,
+      tag: 'Media'
+    });
+  }
+  if (!hasMW2) {
+    placed.push({
+      id: nextId++,
+      name: 'mediawall2',
+      w: 8, h: 0.3,
+      x: 0, y: 26.5,
+      rot: 0,
+      tag: 'Media'
+    });
+  }
+
   state.pending = pool.map(s => ({ id: s.id, name: s.name, w: s.w, h: s.h, tag: s.tag }));
   state.stands = placed;
   state.ui.selected = null;
