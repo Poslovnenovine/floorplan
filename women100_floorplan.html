@@ -1825,42 +1825,38 @@ function render() {
       }, 'REZ'));
     }
 
-    // label
+    // label — JEDAN ili DRUGI: naziv ILI kvadratura (ne oba)
     if (state.flags.labels) {
       const minDim = Math.min(sw, sh);
-      const fontSize = Math.max(8, Math.min(12, minDim / 7));
       const hasVisibleName = !s.hideName && s.name && s.name.trim() !== '';
       
-      // Naziv brenda (ako postoji i nije sakriven)
       if (hasVisibleName) {
-        const nameText = s.name.length > 26 ? s.name.slice(0, 24) + '…' : s.name;
+        // STAND IMA NAZIV → prikaži samo brand ime
+        // Font skaliran tako da stane u stand
+        const nameFont = Math.max(8, Math.min(13, minDim / 6.5));
+        const maxChars = Math.floor(sw / (nameFont * 0.55));
+        const nameText = s.name.length > maxChars 
+          ? s.name.slice(0, Math.max(3, maxChars - 1)) + '…' 
+          : s.name;
         sg.appendChild(el('text', {
-          x: sp.x + sw / 2, y: sp.y + sh / 2 + 1,
-          'font-family': 'Manrope', 'font-size': fontSize,
+          x: sp.x + sw / 2, y: sp.y + sh / 2 + nameFont * 0.35,
+          'font-family': 'Manrope', 'font-size': nameFont,
           fill: 'rgba(246,242,234,0.96)', 'text-anchor': 'middle',
           'font-weight': 600,
           'pointer-events': 'none'
         }, nameText));
+      } else {
+        // STAND BLANK → prikaži samo KVADRATURU (m²)
+        const areaFont = Math.max(11, Math.min(22, minDim / 3.2));
+        sg.appendChild(el('text', {
+          x: sp.x + sw / 2, y: sp.y + sh / 2 + areaFont * 0.35,
+          'font-family': 'JetBrains Mono', 'font-size': areaFont,
+          fill: 'rgba(246,242,234,0.94)', 'text-anchor': 'middle',
+          'font-weight': 700,
+          'letter-spacing': '0.02em',
+          'pointer-events': 'none'
+        }, `${s.w * s.h}m²`));
       }
-      
-      // Dimenzije — VEĆE i centrirano kad nema naziva (blank), inače sitnije ispod imena
-      const dimsBig = !hasVisibleName;
-      const dimsSize = dimsBig ? Math.max(11, Math.min(18, minDim / 4.5)) : fontSize * 0.78;
-      const dimsY = dimsBig 
-        ? sp.y + sh / 2 + dimsSize * 0.35
-        : sp.y + sh / 2 + fontSize + 4;
-      const dimsText = dimsBig
-        ? `${s.w} × ${s.h} m · ${s.w * s.h}m²`
-        : `${s.w}×${s.h} · ${s.w * s.h}m²`;
-      sg.appendChild(el('text', {
-        x: sp.x + sw / 2, y: dimsY,
-        'font-family': 'JetBrains Mono', 'font-size': dimsSize,
-        fill: dimsBig ? 'rgba(246,242,234,0.92)' : 'rgba(246,242,234,0.65)',
-        'text-anchor': 'middle',
-        'font-weight': dimsBig ? 600 : 500,
-        'letter-spacing': dimsBig ? '0.04em' : '0',
-        'pointer-events': 'none'
-      }, dimsText));
     }
 
     // selection handles
@@ -2039,6 +2035,14 @@ function updateStats() {
   const hallArea = state.hall.w * state.hall.h;
   const util = Math.round(standArea / hallArea * 100);
   document.getElementById('s-util').innerHTML = util + ' <em>%</em>';
+  
+  // Rezervisano + Slobodno counters
+  const reservedCount = state.stands.filter(s => s.reserved).length;
+  const freeCount = state.stands.length - reservedCount;
+  const resEl = document.getElementById('s-reserved');
+  const freeEl = document.getElementById('s-free');
+  if (resEl) resEl.textContent = reservedCount;
+  if (freeEl) freeEl.textContent = freeCount;
 }
 
 // ─── PROPS PANEL ──────────────────────────────────────────
